@@ -3,7 +3,7 @@
   "name": "module-billing-customer-portal-api",
   "display_name": "Billing Customer Portal Api",
   "description": "Api adapter for Billing Customer Portal.",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "category": "presentation",
   "provider": "Liberu\\Billing\\CustomerPortal\\Api\\CustomerPortalApiServiceProvider",
   "requires": {

@@ -3,7 +3,7 @@
   "name": "module-billing-customer-portal-filament",
   "display_name": "Billing Customer Portal Filament",
   "description": "Filament adapter for Billing Customer Portal.",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "category": "presentation",
   "provider": "Liberu\\Billing\\CustomerPortal\\Filament\\CustomerPortalFilamentServiceProvider",
   "requires": {
@@ -22,5 +22,11 @@
   "features": [
     "Customer Portal Filament integration"
   ],
-  "presentation": {"filament": {"admin": ["Liberu\\Billing\\CustomerPortal\\Filament\\CustomerPortalFilamentPlugin"]}}
+  "presentation": {
+    "filament": {
+      "admin": [
+        "Liberu\\Billing\\CustomerPortal\\Filament\\CustomerPortalFilamentPlugin"
+      ]
+    }
+  }
 }

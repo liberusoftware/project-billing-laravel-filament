@@ -3,7 +3,7 @@
   "name": "module-billing-isp-livewire",
   "display_name": "Billing ISP Livewire",
   "description": "Livewire adapter for Billing ISP.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "presentation",
   "provider": "Liberu\\Billing\\Isp\\Livewire\\IspLivewireServiceProvider",
   "requires": {

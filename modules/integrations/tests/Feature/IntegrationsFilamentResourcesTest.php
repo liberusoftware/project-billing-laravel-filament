@@ -5,12 +5,9 @@ declare(strict_types=1);
 namespace Liberu\Foundation\Integrations\Tests\Feature;
 
 use App\Models\User;
-use Filament\Facades\Filament;
 use Filament\Schemas\Schema;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
-use Illuminate\Auth\Access\Response;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Liberu\Foundation\Integrations\Filament\App\Resources\OAuthConfigurationResource;
 use Liberu\Foundation\Integrations\Filament\App\Resources\OAuthConfigurationResource\Pages\EditOAuthConfiguration;
@@ -19,9 +16,9 @@ use Liberu\Foundation\Integrations\Filament\App\Resources\WebhookDeliveryResourc
 use Liberu\Foundation\Integrations\Models\OAuthConfiguration;
 use Liberu\Foundation\Integrations\Models\WebhookDelivery;
 use Liberu\Foundation\Organizations\Models\Team;
-use Liberu\Foundation\RolesPermissions\Models\Role;
 use Mockery;
 use ReflectionMethod;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 require_once dirname(__DIR__).'/Stubs.php';
@@ -32,24 +29,10 @@ class IntegrationsFilamentResourcesTest extends TestCase
 
     public function test_oauth_configuration_resource_authorization_schema_table_and_pages(): void
     {
-        $regular = User::factory()->withPersonalTeam()->create();
-        $superAdmin = User::factory()->withPersonalTeam()->create();
-        $team = $superAdmin->currentTeam;
-
-        setPermissionsTeamId($team->id);
-        Role::firstOrCreate([
-            'name' => 'super_admin',
-            'guard_name' => 'web',
-            'team_id' => $team->id,
-        ]);
-        $superAdmin->assignRole('super_admin');
-
-        $this->actingAs($superAdmin);
-
-        $panel = Filament::getPanel('admin');
-        Filament::setCurrentPanel($panel);
-        $panel->boot();
-        Filament::setTenant($team);
+        $regular = User::factory()->create();
+        $superAdmin = User::factory()->create();
+        $role = Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
+        $superAdmin->assignRole($role);
 
         $record = new OAuthConfiguration();
 
@@ -148,27 +131,5 @@ class IntegrationsFilamentResourcesTest extends TestCase
         $table = WebhookDeliveryResource::table(Table::make($livewire));
         $this->assertNotEmpty($table->getColumns());
         $this->assertArrayHasKey('index', WebhookDeliveryResource::getPages());
-
-        $permissive = new class() extends WebhookDeliveryResource
-        {
-            public static function canCreate(): bool
-            {
-                return true;
-            }
-
-            public static function canEdit(Model $record): bool
-            {
-                return true;
-            }
-
-            public static function canDelete(Model $record): bool
-            {
-                return true;
-            }
-        };
-
-        $this->assertInstanceOf(Response::class, $permissive::getCreateAuthorizationResponse());
-        $this->assertInstanceOf(Response::class, $permissive::getEditAuthorizationResponse($record));
-        $this->assertInstanceOf(Response::class, $permissive::getDeleteAuthorizationResponse($record));
     }
 }

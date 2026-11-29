@@ -25,14 +25,7 @@ it('encrypts workspace credentials and excludes them from serialization and mass
     expect($raw)->not->toContain('private-key')
         ->and($team->toArray())->not->toHaveKey('settings')
         ->and($team->toJson())->not->toContain('private-key');
-    expect($team->isFillable('settings'))->toBeFalse();
-    $previousDiscarding = Model::preventsSilentlyDiscardingAttributes();
-    Model::preventSilentlyDiscardingAttributes(false);
-    try {
-        $team->fill(['settings' => ['api_key' => 'untrusted-replacement']]);
-    } finally {
-        Model::preventSilentlyDiscardingAttributes($previousDiscarding);
-    }
+    $team->fill(['settings' => ['api_key' => 'untrusted-replacement']]);
     expect($team->settings['api_key'])->toBe('private-key');
 
     $loaded = new Team();

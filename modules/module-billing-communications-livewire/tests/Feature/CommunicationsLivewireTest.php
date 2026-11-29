@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Laravel\Sanctum\Sanctum;
 use Liberu\Billing\Communications\Contracts\VoiceProvider;
 use Liberu\Billing\Communications\Livewire\Components\CommunicationInventory;
@@ -71,17 +69,8 @@ it('manages communications services, inventory, providers, and voice accounts vi
         ->call('importUsage')
         ->assertHasNoErrors();
 
-    $customerId = 1;
-    if (Schema::hasTable('customers')) {
-        $customerId = (int) DB::table('customers')->insertGetId([
-            'name' => 'Livewire Comm Customer',
-            'email' => 'comm-livewire-customer@example.test',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-    }
     $voice = Livewire::test(VoiceAccounts::class)
-        ->set('customerId', (string) $customerId)
+        ->set('customerId', '1')
         ->set('platform', 'lw-sip')
         ->set('sipUsername', 'lw-sip-user')
         ->set('sipSecret', 'lw-secret')

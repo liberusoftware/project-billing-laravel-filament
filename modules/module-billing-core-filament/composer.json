@@ -14,7 +14,15 @@
       "Liberu\\Billing\\Core\\Filament\\": "src/"
     }
   },
-  "extra": {"liberu": {"name": "module-billing-core-filament"}},
-  "version": "0.1.3",
-  "config": {"allow-plugins": {"pestphp/pest-plugin": true}}
+  "extra": {
+    "liberu": {
+      "name": "module-billing-core-filament"
+    }
+  },
+  "version": "0.1.5",
+  "config": {
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    }
+  }
 }

@@ -3,10 +3,8 @@
 declare(strict_types=1);
 
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Schema;
 use Laravel\Sanctum\Sanctum;
 use Liberu\Billing\Communications\Actions\CreateCallRateRule;
 use Liberu\Billing\Communications\Actions\CreateCommunicationProvider;
@@ -86,40 +84,13 @@ it('manages communication providers, services, numbers, usage imports, and queri
 });
 
 it('validates voice actions, raises fraud alerts on CDR ingestion, and enforces provider registry uniqueness', function (): void {
-    $teamId = 10;
-    $customerId = 1;
-    if (Schema::hasTable('teams')) {
-        $ownerId = DB::table('users')->insertGetId([
-            'name' => 'Comm Owner',
-            'email' => 'comm-domain-owner@example.test',
-            'password' => bcrypt('password'),
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-        DB::table('teams')->insert([
-            'id' => $teamId,
-            'user_id' => $ownerId,
-            'name' => 'Comm Team',
-            'personal_team' => true,
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-    }
-    if (Schema::hasTable('customers')) {
-        $customerId = (int) DB::table('customers')->insertGetId([
-            'name' => 'Comm Customer',
-            'email' => 'comm-domain-customer@example.test',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-    }
     expect(fn () => (new CreateCallRateRule())->handle(0, []))
         ->toThrow(InvalidArgumentException::class);
-    expect(fn () => (new CreateVoipAccount())->handle($teamId, ['platform' => 'sip']))
+    expect(fn () => (new CreateVoipAccount())->handle(10, ['platform' => 'sip']))
         ->toThrow(InvalidArgumentException::class);
 
-    $account = (new CreateVoipAccount())->handle($teamId, [
-        'customer_id' => $customerId,
+    $account = (new CreateVoipAccount())->handle(10, [
+        'customer_id' => 1,
         'platform' => 'sip',
         'sip_username' => 'sipuser',
         'sip_secret' => 'secret123',
