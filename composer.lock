@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ae7e1f66264ca21f7eff7353d3caca4d",
+    "content-hash": "fdac3c36a573eb0fa304c51bb70139ee",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -8403,16 +8403,16 @@
         },
         {
             "name": "liberusoftware/module-billing-domains-filament",
-            "version": "0.1.0",
+            "version": "0.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-module-billing-domains-filament.git",
-                "reference": "f4bb0379afb6a62a0e9836006837fa3724ad0df3"
+                "reference": "20e39dace3b92e6aa41285775c3e572b330d85d6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-module-billing-domains-filament/zipball/f4bb0379afb6a62a0e9836006837fa3724ad0df3",
-                "reference": "f4bb0379afb6a62a0e9836006837fa3724ad0df3",
+                "url": "https://api.github.com/repos/liberusoftware/module-module-billing-domains-filament/zipball/20e39dace3b92e6aa41285775c3e572b330d85d6",
+                "reference": "20e39dace3b92e6aa41285775c3e572b330d85d6",
                 "shasum": ""
             },
             "require": {
@@ -8439,9 +8439,9 @@
             "description": "Filament adapter for Billing Domains.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-module-billing-domains-filament/issues",
-                "source": "https://github.com/liberusoftware/module-module-billing-domains-filament/tree/v0.1.0"
+                "source": "https://github.com/liberusoftware/module-module-billing-domains-filament/tree/v0.2.1"
             },
-            "time": "2026-10-27T11:36:13+00:00"
+            "time": "2026-11-26T20:49:22+00:00"
         },
         {
             "name": "liberusoftware/module-billing-domains-livewire",
