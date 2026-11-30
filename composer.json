@@ -79,7 +79,7 @@
         "liberusoftware/module-billing-customer-portal-livewire": "^0.1.0",
         "liberusoftware/module-billing-domains": "^0.1.0",
         "liberusoftware/module-billing-domains-api": "^0.1.0",
-        "liberusoftware/module-billing-domains-filament": "^0.1.0",
+        "liberusoftware/module-billing-domains-filament": "^0.2.1",
         "liberusoftware/module-billing-domains-livewire": "^0.1.0",
         "liberusoftware/module-billing-hosting": "^0.1.0",
         "liberusoftware/module-billing-hosting-api": "^0.1.0",
