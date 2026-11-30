@@ -88,7 +88,7 @@
         "liberusoftware/module-billing-invoicing": "^0.1.0",
         "liberusoftware/module-billing-invoicing-api": "^0.1.0",
         "liberusoftware/module-billing-invoicing-filament": "^0.1.0",
-        "liberusoftware/module-billing-invoicing-livewire": "^0.1.0",
+        "liberusoftware/module-billing-invoicing-livewire": "^0.2.1",
         "liberusoftware/module-billing-isp": "^0.1.0",
         "liberusoftware/module-billing-isp-api": "^0.1.0",
         "liberusoftware/module-billing-isp-filament": "^0.1.0",
