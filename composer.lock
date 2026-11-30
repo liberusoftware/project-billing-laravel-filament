@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ae7e1f66264ca21f7eff7353d3caca4d",
+    "content-hash": "8c84657c10a20c88d177d38071ff384d",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -8791,16 +8791,16 @@
         },
         {
             "name": "liberusoftware/module-billing-invoicing-livewire",
-            "version": "0.1.0",
+            "version": "0.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-module-billing-invoicing-livewire.git",
-                "reference": "ae9e8f5fd5e075aa5f5e30987e26c71fa3fb0651"
+                "reference": "62bcbc21dbee61a38cd53d485a5bdb7026eefa41"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-module-billing-invoicing-livewire/zipball/ae9e8f5fd5e075aa5f5e30987e26c71fa3fb0651",
-                "reference": "ae9e8f5fd5e075aa5f5e30987e26c71fa3fb0651",
+                "url": "https://api.github.com/repos/liberusoftware/module-module-billing-invoicing-livewire/zipball/62bcbc21dbee61a38cd53d485a5bdb7026eefa41",
+                "reference": "62bcbc21dbee61a38cd53d485a5bdb7026eefa41",
                 "shasum": ""
             },
             "require": {
@@ -8827,9 +8827,9 @@
             "description": "Livewire 4 adapter for Liberu Billing Invoicing.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-module-billing-invoicing-livewire/issues",
-                "source": "https://github.com/liberusoftware/module-module-billing-invoicing-livewire/tree/v0.1.0"
+                "source": "https://github.com/liberusoftware/module-module-billing-invoicing-livewire/tree/v0.2.1"
             },
-            "time": "2026-11-02T14:13:15+00:00"
+            "time": "2026-11-26T20:49:40+00:00"
         },
         {
             "name": "liberusoftware/module-billing-isp",
