@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ae7e1f66264ca21f7eff7353d3caca4d",
+    "content-hash": "0c67f759343019ec070857c76ede5991",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -8358,16 +8358,16 @@
         },
         {
             "name": "liberusoftware/module-billing-domains-api",
-            "version": "0.1.0",
+            "version": "0.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-module-billing-domains-api.git",
-                "reference": "d9cb0e928a5ba0d60288a05e03198c89599896f8"
+                "reference": "6a3771ae923d322c02d8811a0d00ec66808f72aa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-module-billing-domains-api/zipball/d9cb0e928a5ba0d60288a05e03198c89599896f8",
-                "reference": "d9cb0e928a5ba0d60288a05e03198c89599896f8",
+                "url": "https://api.github.com/repos/liberusoftware/module-module-billing-domains-api/zipball/6a3771ae923d322c02d8811a0d00ec66808f72aa",
+                "reference": "6a3771ae923d322c02d8811a0d00ec66808f72aa",
                 "shasum": ""
             },
             "require": {
@@ -8397,9 +8397,9 @@
             "description": "Api adapter for Billing Domains.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-module-billing-domains-api/issues",
-                "source": "https://github.com/liberusoftware/module-module-billing-domains-api/tree/v0.1.0"
+                "source": "https://github.com/liberusoftware/module-module-billing-domains-api/tree/v0.2.1"
             },
-            "time": "2026-10-27T11:36:05+00:00"
+            "time": "2026-11-26T20:49:19+00:00"
         },
         {
             "name": "liberusoftware/module-billing-domains-filament",
