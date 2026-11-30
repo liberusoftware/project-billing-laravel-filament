@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ae7e1f66264ca21f7eff7353d3caca4d",
+    "content-hash": "7b08bc31a1177e68a6ee59c08ec85705",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -8445,16 +8445,16 @@
         },
         {
             "name": "liberusoftware/module-billing-domains-livewire",
-            "version": "0.1.0",
+            "version": "0.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-module-billing-domains-livewire.git",
-                "reference": "5b33bf21a56a49f584666ed6a8bc90ed9139e5ed"
+                "reference": "914c3f007a4ddb8187f2898e0819c0b3a851d141"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-module-billing-domains-livewire/zipball/5b33bf21a56a49f584666ed6a8bc90ed9139e5ed",
-                "reference": "5b33bf21a56a49f584666ed6a8bc90ed9139e5ed",
+                "url": "https://api.github.com/repos/liberusoftware/module-module-billing-domains-livewire/zipball/914c3f007a4ddb8187f2898e0819c0b3a851d141",
+                "reference": "914c3f007a4ddb8187f2898e0819c0b3a851d141",
                 "shasum": ""
             },
             "require": {
@@ -8481,9 +8481,9 @@
             "description": "Livewire adapter for Billing Domains.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-module-billing-domains-livewire/issues",
-                "source": "https://github.com/liberusoftware/module-module-billing-domains-livewire/tree/v0.1.0"
+                "source": "https://github.com/liberusoftware/module-module-billing-domains-livewire/tree/v0.2.1"
             },
-            "time": "2026-10-27T11:36:20+00:00"
+            "time": "2026-11-26T20:49:25+00:00"
         },
         {
             "name": "liberusoftware/module-billing-hosting",
