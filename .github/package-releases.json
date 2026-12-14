@@ -7,6 +7,14 @@
     "source_tree": "03e626d1841cb345db97c8bc8765d0bd19a6e5ec",
     "version": "1.5.1"
   },
+  "liberusoftware/affiliate-core": {
+    "path": "modules/affiliate-core",
+    "reference": "a621dc1c1b6e72a1baec7c79df0d6aac016602fe",
+    "repository": "https://github.com/liberusoftware/module-affiliate-core",
+    "source_signature": "652851dae56a56e9ac8114e0420f30cc19685c3e5e225aa207a72f32c0e26137",
+    "source_tree": "352bb80b5298b4bc643745b2e63c4efa32c251b6",
+    "version": "1.0.5"
+  },
   "liberusoftware/analytics-core": {
     "path": "modules/analytics-core",
     "reference": "3e40afe8e69d0e876fcefa57fbe17e58e7745d77",
@@ -937,11 +945,11 @@
   },
   "liberusoftware/roles-permissions-filament": {
     "path": "modules/roles-permissions-filament",
-    "reference": "9c1b3169586277a6be4a02db19a2452f130e9ea2",
+    "reference": "1c025c7efb3e1311cd0bb76432de29f6c6bd2194",
     "repository": "https://github.com/liberusoftware/module-roles-permissions-filament",
-    "source_signature": "0ab25c77e85ac1c6c7ad7d3fa2d874c730f0264160f2db9a2b3dd46130b2564f",
-    "source_tree": "8abaab2af7ce425429d5c78ef5b9d0876c4818de",
-    "version": "1.8.2"
+    "source_signature": "d207a2125ecb9740607a07797721bc9f384025583e7f90e1770f9f63be4cd075",
+    "source_tree": "4c946bcd76575b5cf5f91778cb53a89a7ab01b73",
+    "version": "1.8.3"
   },
   "liberusoftware/scheduler-queues": {
     "path": "modules/scheduler-queues",
