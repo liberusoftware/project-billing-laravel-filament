@@ -34,7 +34,7 @@ return new class() extends Migration
             $table->bigInteger('commission_minor');
             $table->string('currency', 3);
             $table->timestamps();
-            $table->unique(['tenant_id', 'source_type', 'source_id']);
+            $table->unique(['tenant_id', 'source_type', 'source_id'], 'affiliate_core_conversion_source_unique');
         });
     }
 
