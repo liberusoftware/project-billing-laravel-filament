@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Filament\Actions\CreateAction;
+use Filament\Actions\DeleteAction;
+use Filament\Forms\Components\Select;
+use Filament\Schemas\Components\Component;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
@@ -144,36 +148,42 @@ it('covers RoleResource authorization gates, eloquent query, form, table, and pa
     $schema = RoleResource::form(Schema::make($listPage));
     expect($schema->getComponents())->toHaveCount(2);
 
+    $firstSection = $schema->getComponents()[0];
+    expect($firstSection)->toBeInstanceOf(Section::class);
+    $presetSelect = $firstSection->getDefaultChildComponents()[1];
+    expect($presetSelect)->toBeInstanceOf(Select::class);
+
+    $fakeSet = new class($presetSelect) extends Set
+    {
+        public mixed $captured = null;
+
+        public function __invoke(string|Component $path, mixed $state, bool $isAbsolute = false, bool $shouldCallUpdatedHooks = false): mixed
+        {
+            $this->captured = [$path, $state];
+
+            return $state;
+        }
+    };
+
+    $afterStateUpdatedHooks = Closure::bind(fn (): array => $this->afterStateUpdated, $presetSelect, $presetSelect::class)();
+    foreach ($afterStateUpdatedHooks as $hook) {
+        $hook(null, $fakeSet);
+        $hook('sales', $fakeSet);
+    }
+    expect($fakeSet->captured)->toBeArray()
+        ->and($fakeSet->captured[0])->toBe('permissions');
+
     $table = RoleResource::table(Table::make($listPage));
     expect($table->getColumns())->toHaveCount(4);
 });
 
 it('covers CreateRole and EditRole record creation, form hydration, updates, and validation translation', function (): void {
-    if (! Illuminate\Support\Facades\Schema::hasTable('audit_logs')) {
-        Illuminate\Support\Facades\Schema::create('audit_logs', function (Blueprint $table): void {
-            $table->id();
-            $table->unsignedBigInteger('user_id')->nullable();
-            $table->unsignedBigInteger('team_id')->nullable();
-            $table->string('event');
-            $table->string('auditable_type')->nullable();
-            $table->unsignedBigInteger('auditable_id')->nullable();
-            $table->json('old_values')->nullable();
-            $table->json('new_values')->nullable();
-            $table->string('ip_address')->nullable();
-            $table->string('user_agent')->nullable();
-            $table->timestamps();
-        });
+    $superAdmin = makePrivilegedTestActor(true);
+    if (! class_exists(User::class)) {
+        class_alias($superAdmin::class, User::class);
     }
 
-    SpatieRole::firstOrCreate([
-        'name' => RoleEnum::SuperAdmin->value,
-        'guard_name' => 'web',
-        'team_id' => null,
-    ]);
-
-    $superAdmin = User::factory()->create();
-    setPermissionsTeamId(null);
-    $superAdmin->assignRole(RoleEnum::SuperAdmin->value);
+    $superAdmin->forceFill(['id' => 1]);
     $this->actingAs($superAdmin);
 
     $createPage = new CreateRole();
@@ -212,6 +222,12 @@ it('covers CreateRole and EditRole record creation, form hydration, updates, and
         $editPage,
         EditRole::class
     )($saved, ['name' => 'admin', 'permissions' => []]))->toThrow(ValidationException::class);
+
+    $listPage = new ListRoles();
+    $table = RoleResource::table(Table::make($listPage));
+    $deleteAction = collect($table->getRecordActions())->first(fn ($action): bool => $action instanceof DeleteAction);
+    expect($deleteAction)->toBeInstanceOf(DeleteAction::class);
+    expect($deleteAction->record($updated)->process(null, ['record' => $updated]))->toBeTrue();
 
     // Non-privileged actor is aborted with 403
     auth()->logout();

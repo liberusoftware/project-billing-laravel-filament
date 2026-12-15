@@ -348,7 +348,7 @@ def publish(path, head, before):
                 metadata['version'] = tag[1:]
                 write_metadata()
             git('add', '-A', cwd=target)
-            git('commit', '-m', f'chore: sync {path} from {os.environ["GITHUB_REPOSITORY"]}@{head}\n\nPackage-Release: {tag}', cwd=target)
+            git('commit', '--allow-empty', '-m', f'chore: sync {path} from {os.environ["GITHUB_REPOSITORY"]}@{head}\n\nPackage-Release: {tag}', cwd=target)
         else:
             # A rerun can finish a release/Packagist request after a successful push.
             message = git('log', '-1', '--format=%B', cwd=target)

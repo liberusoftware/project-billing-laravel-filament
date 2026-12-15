@@ -1,5 +1,5 @@
 <?php
 
-use Liberu\PackageTestbench\PackageTestCase;
+use Liberu\Foundation\RolesPermissionsFilament\Tests\TestCase;
 
-pest()->extend(PackageTestCase::class)->in('Feature');
+pest()->extend(TestCase::class)->in('Feature');

@@ -21,6 +21,7 @@
             <exclude>modules/integrations/tests</exclude>
             <exclude>modules/organizations-teams/tests</exclude>
             <exclude>modules/organizations-teams-filament/tests</exclude>
+            <exclude>modules/roles-permissions-filament/tests</exclude>
             <exclude>modules/search/tests/Feature/ModuleCoverageTest.php</exclude>
         </testsuite>
     </testsuites>

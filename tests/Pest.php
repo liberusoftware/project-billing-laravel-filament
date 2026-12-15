@@ -126,7 +126,6 @@ pest()->extend(TestCase::class)
         '../modules/organizations-teams-filament/tests/Feature',
         '../modules/payment-core/tests/Feature',
         '../modules/profiles/tests/Feature/ModuleCoverageTest.php',
-        '../modules/roles-permissions-filament/tests',
         '../modules/scheduler-queues/tests',
         '../modules/search/tests/Feature/ModuleCoverageTest.php',
         '../modules/search-api/tests/Feature/ModuleCoverageTest.php',

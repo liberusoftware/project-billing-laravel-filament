@@ -25,8 +25,18 @@ final class ReportingMetricPolicy
 
     private function access(?object $user, string $action): bool
     {
+        if ($user === null) {
+            return false;
+        }
+        if (! method_exists($user, 'tokenCan')) {
+            return true;
+        }
+        if (method_exists($user, 'currentAccessToken') && $user->currentAccessToken() === null) {
+            return true;
+        }
+
         $ability = "billing.reporting.$action";
 
-        return $user !== null && ((! method_exists($user, 'tokenCan')) || $user->tokenCan($ability) || $user->tokenCan('*') || (method_exists($user, 'can') && $user->can($ability)));
+        return $user->tokenCan($ability) || $user->tokenCan('*') || (method_exists($user, 'can') && $user->can($ability));
     }
 }

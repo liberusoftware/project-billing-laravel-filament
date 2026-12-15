@@ -44,6 +44,9 @@ final class MetricSnapshotPolicy
         if (! method_exists($user, 'tokenCan')) {
             return true;
         }
+        if (method_exists($user, 'currentAccessToken') && $user->currentAccessToken() === null) {
+            return true;
+        }
 
         $ability = "billing.reporting.$action";
 
