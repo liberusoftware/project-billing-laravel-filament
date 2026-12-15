@@ -7,6 +7,14 @@
     "source_tree": "03e626d1841cb345db97c8bc8765d0bd19a6e5ec",
     "version": "1.5.1"
   },
+  "liberusoftware/affiliate-contracts": {
+    "path": "modules/affiliate-contracts",
+    "reference": "271e306e514b8e9c50e05133e9f5cd485b2aefc3",
+    "repository": "https://github.com/liberusoftware/module-affiliate-contracts",
+    "source_signature": "3edc3943a8008d784a04f300eceebb9f89dd53c51b8b3f3861df3d6535e44710",
+    "source_tree": "75999691a531f6c5a6754ae3b49627f5b89cafdf",
+    "version": "1.0.1"
+  },
   "liberusoftware/affiliate-core": {
     "path": "modules/affiliate-core",
     "reference": "96f7a53415ba6b568298bd7a24359c6bf48dad6e",
@@ -593,11 +601,11 @@
   },
   "liberusoftware/module-billing-pricing": {
     "path": "modules/module-billing-pricing",
-    "reference": "6cc6ea3abc6ca3a79383998b964ed0b0469c19e2",
+    "reference": "0b9714640100101f7035bddab5189da986e3fc08",
     "repository": "https://github.com/liberusoftware/module-billing-pricing",
-    "source_signature": "b7496c1d5cd5a0ec14c526a3534eb2c22d519b32de1e045f5760808c60ebed7c",
-    "source_tree": "f7cbe53409e85b089f6f90871a5ae19f7178e784",
-    "version": "0.1.6"
+    "source_signature": "1495843b4e2a7fbbc2fda8ac152f3f24feb190eda1f0166498db7c5d11c08e00",
+    "source_tree": "19a1f5e66b8980e1cd1ec3c0a567e36b1c637186",
+    "version": "0.1.7"
   },
   "liberusoftware/module-billing-pricing-api": {
     "path": "modules/module-billing-pricing-api",
@@ -657,11 +665,11 @@
   },
   "liberusoftware/module-billing-reporting": {
     "path": "modules/module-billing-reporting",
-    "reference": "ee0a827584dd9869809f184a423303e2c42d52b5",
+    "reference": "94e5dcf3d61e7f0b68c04d7f89656af320d4723a",
     "repository": "https://github.com/liberusoftware/module-billing-reporting",
-    "source_signature": "12ee96a858fde45be78ba0f898bc287669447cb2eb8832cfb8182e8f066b2d8a",
-    "source_tree": "c1d5bccfb35304dca03bbc0c3b6bcc0d8a8c9218",
-    "version": "0.1.4"
+    "source_signature": "8434a82a5e05b4fd4d0cfa87d00374d81646656cf5ecd6d4134ecd5735ea713f",
+    "source_tree": "9d570117d4000da455de9e9480fff9da019ad7ea",
+    "version": "0.1.5"
   },
   "liberusoftware/module-billing-reporting-api": {
     "path": "modules/module-billing-reporting-api",
@@ -927,6 +935,86 @@
     "source_tree": "fc77e2e0ab08d43625f500968ca26c9491d9c641",
     "version": "1.8.0"
   },
+  "liberusoftware/passkeys": {
+    "path": "modules/passkeys",
+    "reference": "ea142659027ec88e2bc3fe1331de42c6955c55ab",
+    "repository": "https://github.com/liberusoftware/module-passkeys",
+    "source_signature": "ba2de63d1af7487f4562f7d6b52a90393afb95f1b0fa221dd494cd9bcf81d1f3",
+    "source_tree": "8e881e7df4b243430d0c63fcfd663493f0bebd1d",
+    "version": "1.0.3"
+  },
+  "liberusoftware/payment-adyen": {
+    "path": "modules/payment-adyen",
+    "reference": "8079e5d1864676f3f7650ed4ecd813b7cff66919",
+    "repository": "https://github.com/liberusoftware/module-payment-adyen",
+    "source_signature": "10b7ecaf8c87fb6529887deb205b26a816a43dfa387c09e3fb3382647f6025f5",
+    "source_tree": "efb6869c637b979840f9a245a7435e94ff360b53",
+    "version": "1.0.4"
+  },
+  "liberusoftware/payment-contracts": {
+    "path": "modules/payment-contracts",
+    "reference": "dcd50d2a1fc06082eb25264ed732de32f9123a15",
+    "repository": "https://github.com/liberusoftware/module-payment-contracts",
+    "source_signature": "bae31633c0ca67f3d87302c276445a79b7cace7a149efee0afd93161f3bc2bd0",
+    "source_tree": "2045b8be608d41bc5dd4ac300a90fbb65d075f3b",
+    "version": "1.1.3"
+  },
+  "liberusoftware/payment-core": {
+    "path": "modules/payment-core",
+    "reference": "99b434472f8d6c9c1989534d3c098ee0480d3df6",
+    "repository": "https://github.com/liberusoftware/module-payment-core",
+    "source_signature": "a2e66481dc75af55a3d6387bf436d399bcbccaea69c82bb8f851c2090541b5f5",
+    "source_tree": "3d83e338fb025f24d85d2c850cb6428cf8c357db",
+    "version": "1.1.4"
+  },
+  "liberusoftware/payment-gocardless": {
+    "path": "modules/payment-gocardless",
+    "reference": "c660b929697a52e4b1476b1fab2509365cb68a34",
+    "repository": "https://github.com/liberusoftware/module-payment-gocardless",
+    "source_signature": "6be5a4ab9fce4d14b66bcd4bc9d2533d5a7ce2009cd8814440fdb3a6235b2a52",
+    "source_tree": "b002a41e1cd945d19c965c37498f738505f2adfe",
+    "version": "1.0.4"
+  },
+  "liberusoftware/payment-mollie": {
+    "path": "modules/payment-mollie",
+    "reference": "3974d13188828f9a888dac721f4a8d78372d3103",
+    "repository": "https://github.com/liberusoftware/module-payment-mollie",
+    "source_signature": "09b607a839ae720f7a608d269ca7afd23af14a0cfacafb07879dd7ef5dd11cd2",
+    "source_tree": "7822c218260c4b3bf597fd92fd86c484232542f2",
+    "version": "1.0.4"
+  },
+  "liberusoftware/payment-paddle": {
+    "path": "modules/payment-paddle",
+    "reference": "8837140303e29e98a03db2fc68869ea7be3e7291",
+    "repository": "https://github.com/liberusoftware/module-payment-paddle",
+    "source_signature": "f4a8da87316add16e331ec222cadc46c1ee82ea44e603370aed54bd1f346fe7f",
+    "source_tree": "39d45ea9b8f40dd7a0df543acd755ff29531bc05",
+    "version": "1.0.4"
+  },
+  "liberusoftware/payment-paypal": {
+    "path": "modules/payment-paypal",
+    "reference": "7ca6b51aae6cc6e85290a8c75a36f60094bdd9df",
+    "repository": "https://github.com/liberusoftware/module-payment-paypal",
+    "source_signature": "e8ad9a53044ccfe80e693c443a632c531962fdb88ecb1a2e4aa48b43d901d339",
+    "source_tree": "fa309635184ae4ebe0dbcd061738b143e6c2243c",
+    "version": "1.0.4"
+  },
+  "liberusoftware/payment-square": {
+    "path": "modules/payment-square",
+    "reference": "c79a7f5cf30a1ccdae1a1dcefafbed7a57734c69",
+    "repository": "https://github.com/liberusoftware/module-payment-square",
+    "source_signature": "c11045f18d1ee08c10df2c4e8327271f46930c828f8761ea55e71345fb090e60",
+    "source_tree": "cab2dbdb6772cb002b93d5d2091e5decfcbbc1a2",
+    "version": "1.0.4"
+  },
+  "liberusoftware/payment-stripe": {
+    "path": "modules/payment-stripe",
+    "reference": "263a576d809f3259545be729bd33b4d50a050590",
+    "repository": "https://github.com/liberusoftware/module-payment-stripe",
+    "source_signature": "6d5723dd4a1f81943061b1ad934ccec2a537913c3decf808d5735699948fa1b7",
+    "source_tree": "5992ddc21df5eb5403d52e1a6fee548e53f59621",
+    "version": "1.0.4"
+  },
   "liberusoftware/profiles": {
     "path": "modules/profiles",
     "reference": "f7f8cb6d1760210eb01326cb686114873c3b4bbc",
@@ -945,11 +1033,11 @@
   },
   "liberusoftware/roles-permissions-filament": {
     "path": "modules/roles-permissions-filament",
-    "reference": "31c7c3594c03322021a6844ae8c5ade5fd3cc28d",
+    "reference": "6f456f9d1bc9e831cfb45a3c10ec2c20a76395b7",
     "repository": "https://github.com/liberusoftware/module-roles-permissions-filament",
-    "source_signature": "24a4d428577f188fb7d1179ea3bed697c3a03db01a71b8cded060bf40899ba4e",
-    "source_tree": "87dbf2c905140c4b66b131c00dbb78cb7f82918b",
-    "version": "1.8.4"
+    "source_signature": "6533c453ff2d1f479a7894a8b2f45155463bc71b9e1255ad38b47edca5d6301a",
+    "source_tree": "10749b4356a40b79486f3508e363f0069a2021a3",
+    "version": "1.12.0"
   },
   "liberusoftware/scheduler-queues": {
     "path": "modules/scheduler-queues",
@@ -985,11 +1073,11 @@
   },
   "liberusoftware/sessions-devices-filament": {
     "path": "modules/sessions-devices-filament",
-    "reference": "5ae3d684fdf845ed992ee9035290ce217cc1e926",
+    "reference": "d0d348298274a8964e5d69658c793d7438eb5eac",
     "repository": "https://github.com/liberusoftware/module-sessions-devices-filament",
-    "source_signature": "867829dfd4344cc900abc7822e05a1467b5d72d07e09ecf076bf0e598bd0b8f6",
-    "source_tree": "e900f9b7fe67704a22b91dd27ff45f38cf33827e",
-    "version": "1.6.5"
+    "source_signature": "5f2b8664eceacb735a568017bbce6faef1894337d6793561430227cbb46384e3",
+    "source_tree": "515059287803754b76411e23820ea8670069876b",
+    "version": "1.6.6"
   },
   "liberusoftware/settings": {
     "path": "modules/settings",
