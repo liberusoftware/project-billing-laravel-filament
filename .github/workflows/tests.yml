@@ -55,6 +55,7 @@ jobs:
         id: restore-packages
         run: |
           git restore --source=HEAD -- modules themes
+          git clean -fd -- modules themes
           composer dump-autoload --no-interaction --optimize
 
       - name: Audit dependencies

@@ -3,10 +3,15 @@
 declare(strict_types=1);
 
 use Liberu\Affiliate\Contracts\Contracts\CommissionCalculatorContract;
+use Liberu\Affiliate\Core\AffiliateCoreServiceProvider;
 use Liberu\Affiliate\Core\Services\CommissionCalculator;
 use Tests\TestCase;
 
 uses(TestCase::class);
+
+beforeEach(function () {
+    $this->app->register(AffiliateCoreServiceProvider::class);
+});
 
 it('registers the commission calculator contract in the container', function () {
     expect(app(CommissionCalculatorContract::class))->toBeInstanceOf(CommissionCalculator::class);

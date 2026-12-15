@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Filament\Facades\Filament;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Liberu\Foundation\Organizations\Models\Team;
 use Liberu\Foundation\RolesPermissions\Enums\Role as RoleEnum;
 use Liberu\Foundation\RolesPermissions\Support\PermissionCatalog;
@@ -36,6 +38,22 @@ beforeEach(function () {
     ]]);
 
     PermissionCatalog::sync();
+
+    if (! Schema::hasTable('audit_logs')) {
+        Schema::create('audit_logs', function (Blueprint $table): void {
+            $table->id();
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->unsignedBigInteger('team_id')->nullable();
+            $table->string('event');
+            $table->string('auditable_type')->nullable();
+            $table->unsignedBigInteger('auditable_id')->nullable();
+            $table->json('old_values')->nullable();
+            $table->json('new_values')->nullable();
+            $table->string('ip_address')->nullable();
+            $table->string('user_agent')->nullable();
+            $table->timestamps();
+        });
+    }
 
     $panel = Filament::getPanel('admin');
     if (! in_array(RoleResource::class, $panel->getResources(), true)) {

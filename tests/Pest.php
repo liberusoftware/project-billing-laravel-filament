@@ -110,7 +110,6 @@ pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->in(
         '../modules/activity-comments/tests/Feature/ModuleCoverageTest.php',
-        '../modules/affiliate-core/tests',
         '../modules/audit/tests/Feature/ModuleCoverageTest.php',
         '../modules/currency-context/tests/Feature/ModuleCoverageTest.php',
         '../modules/developer-experience/tests/Feature/ModuleCoverageTest.php',
@@ -125,7 +124,7 @@ pest()->extend(TestCase::class)
         '../modules/liberu-*/tests',
         '../modules/organizations-teams/tests/Feature',
         '../modules/organizations-teams-filament/tests/Feature',
-        '../modules/payment-core/tests',
+        '../modules/payment-core/tests/Feature',
         '../modules/profiles/tests/Feature/ModuleCoverageTest.php',
         '../modules/roles-permissions-filament/tests',
         '../modules/scheduler-queues/tests',

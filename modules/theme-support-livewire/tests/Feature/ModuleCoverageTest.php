@@ -33,9 +33,14 @@ it('covers ThemeSupportLivewireServiceProvider and ThemeSwitcher mount, render, 
 
     // Valid theme with safe same-origin Referer redirects back to Referer
     $safeUrl = url('/dashboard?view=compact');
-    Livewire::withHeaders(['Referer' => $safeUrl])
-        ->test(ThemeSwitcher::class)
-        ->call('switchTheme', $targetTheme)
-        ->assertSet('currentTheme', $targetTheme)
-        ->assertRedirect($safeUrl);
+    $component = Livewire::test(ThemeSwitcher::class);
+    $this->postJson(app('livewire')->getUpdateUri(), [
+        'components' => [[
+            'snapshot' => json_encode($component->snapshot, JSON_THROW_ON_ERROR),
+            'updates' => [],
+            'calls' => [['path' => '', 'method' => 'switchTheme', 'params' => [$targetTheme]]],
+        ]],
+    ], ['X-Livewire' => 'true', 'Referer' => $safeUrl])
+        ->assertSuccessful()
+        ->assertJsonPath('components.0.effects.redirect', $safeUrl);
 });

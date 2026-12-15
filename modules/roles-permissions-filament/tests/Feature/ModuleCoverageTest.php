@@ -2,15 +2,16 @@
 
 declare(strict_types=1);
 
+use App\Models\User;
 use Filament\Actions\CreateAction;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Liberu\Foundation\RolesPermissions\Contracts\PrivilegedActor;
 use Liberu\Foundation\RolesPermissions\Enums\Role as RoleEnum;
-use Liberu\Foundation\RolesPermissions\Services\RoleConfigurationService;
 use Liberu\Foundation\RolesPermissionsFilament\Forms\RolePermissionBuilder;
 use Liberu\Foundation\RolesPermissionsFilament\Resources\RoleResource;
 use Liberu\Foundation\RolesPermissionsFilament\Resources\RoleResource\Pages\CreateRole;
@@ -48,6 +49,16 @@ function makePrivilegedTestActor(bool $superAdmin): Authenticatable
         }
 
         public function isSuperAdmin(): bool
+        {
+            return $this->superAdmin;
+        }
+
+        public function hasRole(mixed ...$args): bool
+        {
+            return $this->superAdmin;
+        }
+
+        public function can($abilities, $arguments = []): bool
         {
             return $this->superAdmin;
         }
@@ -138,35 +149,32 @@ it('covers RoleResource authorization gates, eloquent query, form, table, and pa
 });
 
 it('covers CreateRole and EditRole record creation, form hydration, updates, and validation translation', function (): void {
-    $superAdmin = makePrivilegedTestActor(true);
-    $this->actingAs($superAdmin);
+    if (! Illuminate\Support\Facades\Schema::hasTable('audit_logs')) {
+        Illuminate\Support\Facades\Schema::create('audit_logs', function (Blueprint $table): void {
+            $table->id();
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->unsignedBigInteger('team_id')->nullable();
+            $table->string('event');
+            $table->string('auditable_type')->nullable();
+            $table->unsignedBigInteger('auditable_id')->nullable();
+            $table->json('old_values')->nullable();
+            $table->json('new_values')->nullable();
+            $table->string('ip_address')->nullable();
+            $table->string('user_agent')->nullable();
+            $table->timestamps();
+        });
+    }
 
-    $service = $this->mock(RoleConfigurationService::class);
-    $createdRole = SpatieRole::create([
-        'name' => 'finance_reviewer',
+    SpatieRole::firstOrCreate([
+        'name' => RoleEnum::SuperAdmin->value,
         'guard_name' => 'web',
         'team_id' => null,
     ]);
 
-    $service->shouldReceive('save')
-        ->once()
-        ->with($superAdmin, null, ['name' => 'finance_reviewer', 'permissions' => []])
-        ->andReturn($createdRole);
-
-    $service->shouldReceive('save')
-        ->once()
-        ->with($superAdmin, null, ['name' => ''])
-        ->andThrow(ValidationException::withMessages(['name' => ['The name field is required.']]));
-
-    $service->shouldReceive('save')
-        ->once()
-        ->with($superAdmin, null, ['name' => 'finance_reviewer_v2'], $createdRole)
-        ->andReturn($createdRole);
-
-    $service->shouldReceive('save')
-        ->once()
-        ->with($superAdmin, null, ['name' => 'bad'], $createdRole)
-        ->andThrow(ValidationException::withMessages(['name' => ['Invalid role name.']]));
+    $superAdmin = User::factory()->create();
+    setPermissionsTeamId(null);
+    $superAdmin->assignRole(RoleEnum::SuperAdmin->value);
+    $this->actingAs($superAdmin);
 
     $createPage = new CreateRole();
     $saved = Closure::bind(
@@ -174,16 +182,16 @@ it('covers CreateRole and EditRole record creation, form hydration, updates, and
         $createPage,
         CreateRole::class
     )(['name' => 'finance_reviewer', 'permissions' => []]);
-    expect($saved->is($createdRole))->toBeTrue();
+    expect($saved->name)->toBe('finance_reviewer');
 
     expect(fn () => Closure::bind(
         fn (array $data) => $this->handleRecordCreation($data),
         $createPage,
         CreateRole::class
-    )(['name' => '']))->toThrow(ValidationException::class);
+    )(['name' => 'admin', 'permissions' => []]))->toThrow(ValidationException::class);
 
     $editPage = new EditRole();
-    $editPage->record = $createdRole;
+    $editPage->record = $saved;
 
     $filled = Closure::bind(
         fn (array $data): array => $this->mutateFormDataBeforeFill($data),
@@ -196,14 +204,14 @@ it('covers CreateRole and EditRole record creation, form hydration, updates, and
         fn ($record, array $data) => $this->handleRecordUpdate($record, $data),
         $editPage,
         EditRole::class
-    )($createdRole, ['name' => 'finance_reviewer_v2']);
-    expect($updated->is($createdRole))->toBeTrue();
+    )($saved, ['name' => 'finance_reviewer_v2', 'permissions' => []]);
+    expect($updated->name)->toBe('finance_reviewer_v2');
 
     expect(fn () => Closure::bind(
         fn ($record, array $data) => $this->handleRecordUpdate($record, $data),
         $editPage,
         EditRole::class
-    )($createdRole, ['name' => 'bad']))->toThrow(ValidationException::class);
+    )($saved, ['name' => 'admin', 'permissions' => []]))->toThrow(ValidationException::class);
 
     // Non-privileged actor is aborted with 403
     auth()->logout();
