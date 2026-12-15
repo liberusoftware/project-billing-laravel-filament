@@ -33,11 +33,11 @@
   },
   "liberusoftware/analytics-meta": {
     "path": "modules/analytics-meta",
-    "reference": "9dc2a5152e6bbe045d027dacaccc53dbb6d2b446",
+    "reference": "7af711e84cdd179b0ba93b3e76dda8d6e3db8bc0",
     "repository": "https://github.com/liberusoftware/module-analytics-meta",
-    "source_signature": "e3776da011c8a70e0d4247e87b1ff5bd145d83d143f1bc1b542abeb0838580b9",
-    "source_tree": "ab3e672bef757402458ef7d7a3194261dc74bb92",
-    "version": "1.5.1"
+    "source_signature": "2c86d857444a59f1a8610329a201e85a3f22f09c7f53c208d88504f959aa25c4",
+    "source_tree": "eaef2958cf72a5c5836164f85ced8741e4891f66",
+    "version": "1.5.2"
   },
   "liberusoftware/api-access": {
     "path": "modules/api-access",
@@ -169,11 +169,11 @@
   },
   "liberusoftware/identity-core": {
     "path": "modules/identity-core",
-    "reference": "86fa8c71b7a03eed209d42f0761564d3428ee3b3",
+    "reference": "061922c090d2a56f3b373ecdda4f8b357853cf86",
     "repository": "https://github.com/liberusoftware/module-identity-core",
-    "source_signature": "06aa31eb73eeb3f5dd37811c25dd4236c4bee8490712a74fdfbe20df7f5bd7e6",
-    "source_tree": "14ee0afe391d2899b63f01c5b40207124523522b",
-    "version": "1.9.1"
+    "source_signature": "64ca295fbfcbd927c2bcb29b884bceca767d383b4bf02c2778b1a29d9b7e6642",
+    "source_tree": "1ecb741cd666568e88d265684acd9ae591f76274",
+    "version": "1.9.2"
   },
   "liberusoftware/identity-core-filament": {
     "path": "modules/identity-core-filament",
@@ -201,11 +201,11 @@
   },
   "liberusoftware/integrations": {
     "path": "modules/integrations",
-    "reference": "7ea54c002c0e2f957b38d6907fee3ac7b4ad1fef",
+    "reference": "5bd39e562760c2fc22d6af358eef0e5bf09691a9",
     "repository": "https://github.com/liberusoftware/module-integrations",
-    "source_signature": "19a212f8438364d358b3feb062397897c33907ff815b795c27c87373a613cf1f",
-    "source_tree": "f01e55413068ef96eef59c902e6a8026f45fab19",
-    "version": "1.15.0"
+    "source_signature": "32236bbf0a4444f8594ea6afda17226ab91bafcf19c344e0fba4db7f3e628066",
+    "source_tree": "831aa193c9e86d7bd825a0c276d228ecb0415ef5",
+    "version": "1.15.1"
   },
   "liberusoftware/jetstream-bridge": {
     "path": "modules/jetstream-bridge",
@@ -225,11 +225,11 @@
   },
   "liberusoftware/localization-core-livewire": {
     "path": "modules/localization-core-livewire",
-    "reference": "565a177de9049a7e1143bd6a25331af9051c2e00",
+    "reference": "61fb9272794dbafd43ed8f9ae8ef5ce9ddd6e319",
     "repository": "https://github.com/liberusoftware/module-localization-core-livewire",
-    "source_signature": "3b85853ea232291ec2a8ff5dbe403334dff83813cef5c255aa22e203db082dde",
-    "source_tree": "17368ef564def0f45bfb703e8757e03940e10386",
-    "version": "1.6.1"
+    "source_signature": "915ebb63c0e3b9b9c67ae1ccb738bdf13856a1b4bee39fc1c4b58985b07bc8f5",
+    "source_tree": "6ef400058864d0bdf3c193575792d1ba04c46e6e",
+    "version": "1.6.2"
   },
   "liberusoftware/localization-mymemory": {
     "path": "modules/localization-mymemory",
@@ -313,11 +313,11 @@
   },
   "liberusoftware/module-billing-communications": {
     "path": "modules/module-billing-communications",
-    "reference": "04a40eb621b7b1362c74d99b01faf4cf9a754478",
+    "reference": "90be11b2de52ed65980ff14563e7acf91a7fdcb2",
     "repository": "https://github.com/liberusoftware/module-module-billing-communications",
-    "source_signature": "7be4b9a2ad77da79582f17ccd2c3865ca0ffa5324a6f114ffabf87daf9dac756",
-    "source_tree": "8e49d41ce8bd320aa533a73a5056114f82cdf940",
-    "version": "0.1.1"
+    "source_signature": "f0ecb6b7f6595ec8d6732c57dcc1193d1b7c5f3647b4c1a43403583a0a02b03a",
+    "source_tree": "bfadd7435856a69f6983177892662ce9331b97ed",
+    "version": "0.1.2"
   },
   "liberusoftware/module-billing-communications-api": {
     "path": "modules/module-billing-communications-api",
@@ -329,19 +329,19 @@
   },
   "liberusoftware/module-billing-communications-filament": {
     "path": "modules/module-billing-communications-filament",
-    "reference": "3afd491ddfe99c9e528efde26141ef0dfbe59ff5",
+    "reference": "53b31958497b8aad20e5e0423b527d30b1a3a765",
     "repository": "https://github.com/liberusoftware/module-module-billing-communications-filament",
-    "source_signature": "678942ef6f1f205b79100d4b96fc5efdf7955f1e1ff3a3c2599b691dd4f78577",
-    "source_tree": "b616dda881e0bbfc786eb456f29e408b38741dd8",
-    "version": "0.1.1"
+    "source_signature": "1a8bf3ded19848edc60f0cf1e5ad2920bd779bec419647e93634466818b38ac0",
+    "source_tree": "6d05d9631893d77be02f1a068b21a89ee9999963",
+    "version": "0.1.2"
   },
   "liberusoftware/module-billing-communications-livewire": {
     "path": "modules/module-billing-communications-livewire",
-    "reference": "4b5f113235aa889f112800541f4c0dd3cff4410e",
+    "reference": "319fed11b87149f1d70eea918af0e7a756b78964",
     "repository": "https://github.com/liberusoftware/module-module-billing-communications-livewire",
-    "source_signature": "2c82cf12ee45f0048928e699d65567a9efa43d6c743f9fcdd2562f1f03e5b458",
-    "source_tree": "2e69fcd48ca06be23f06ad2f84bf96de1c0ce4ed",
-    "version": "0.1.1"
+    "source_signature": "fb7dfd5098df8a21e9dc0150afecd8975ae9ce0942b490b5bdd249285579e819",
+    "source_tree": "5ce43401ec0ad1a8c45dc21559f05ba3044e6996",
+    "version": "0.1.2"
   },
   "liberusoftware/module-billing-core-api": {
     "path": "modules/module-billing-core-api",
@@ -433,11 +433,11 @@
   },
   "liberusoftware/module-billing-hosting": {
     "path": "modules/module-billing-hosting",
-    "reference": "5f1498b40789e2ef45f686437faa20dbec4d068b",
+    "reference": "4f759cf424de0c7ae7dc633ddbfa8e353bb5c386",
     "repository": "https://github.com/liberusoftware/module-module-billing-hosting",
-    "source_signature": "e8b95ea69041f47fbf3dd68a2793b5d11050f346b13eb67c3fe8e06f5cbbdddf",
-    "source_tree": "bbe34fdcd298ff487d43ff7929440dc5a93bb90b",
-    "version": "0.1.3"
+    "source_signature": "b9c8e3d1730e3c94ea5d2479d9fadea19769ca97163a898276f83772d157818b",
+    "source_tree": "e4eb967be35f4d926deeb1167cac7ed9216677c7",
+    "version": "0.1.4"
   },
   "liberusoftware/module-billing-hosting-api": {
     "path": "modules/module-billing-hosting-api",
@@ -593,11 +593,11 @@
   },
   "liberusoftware/module-billing-pricing": {
     "path": "modules/module-billing-pricing",
-    "reference": "b8910efda124bcf5e4a45ef8b73cee06f647134d",
+    "reference": "c5e467058777a19a8b7f84bb671f373ac011b7e0",
     "repository": "https://github.com/liberusoftware/module-billing-pricing",
-    "source_signature": "7f0ab5ccf337df603233398e58a6330344b242dca307f5bac16b15bb919290b1",
-    "source_tree": "6fd63fc6fce71d4b93a95bedf55eb0dbc66aa26a",
-    "version": "0.1.4"
+    "source_signature": "403ee55b672648bc8a4e558290b8731989e770982b8e6b95975f76f62f36f5d7",
+    "source_tree": "f2ff26d958e5ce33596f5529c5b9d71ce5013db0",
+    "version": "0.1.5"
   },
   "liberusoftware/module-billing-pricing-api": {
     "path": "modules/module-billing-pricing-api",
@@ -657,11 +657,11 @@
   },
   "liberusoftware/module-billing-reporting": {
     "path": "modules/module-billing-reporting",
-    "reference": "4835c9bfeaacb8a0bd1eb816a7da5fff7ec208f8",
+    "reference": "814c198a83c7ea7ab16f5c32bdf2387b2885b6c8",
     "repository": "https://github.com/liberusoftware/module-billing-reporting",
-    "source_signature": "b8615cbe772c798bb68d8f1b1f56fada0fc9df6649acca75e5908e55c1c7c81c",
-    "source_tree": "080bc58705ed8e2facc07aa6d35d5092800653c7",
-    "version": "0.1.2"
+    "source_signature": "3fcb8868303127ad14859d35462d2eac5bdafe82b03192ebc27ba23a7da5c837",
+    "source_tree": "62bf7615936854917308b7b116b8520b693d8f6c",
+    "version": "0.1.3"
   },
   "liberusoftware/module-billing-reporting-api": {
     "path": "modules/module-billing-reporting-api",
@@ -929,11 +929,11 @@
   },
   "liberusoftware/profiles": {
     "path": "modules/profiles",
-    "reference": "68ca1997d7ee6e76d40c834adcee3fa70384714b",
+    "reference": "f7f8cb6d1760210eb01326cb686114873c3b4bbc",
     "repository": "https://github.com/liberusoftware/module-profiles",
-    "source_signature": "f9c1f1b782e8c311b9d024f350fd372f2a4c251a98afea42bee2a113596d5a70",
-    "source_tree": "bf9ce1e64895d162c4773418e3f4156016bd9bc4",
-    "version": "1.6.3"
+    "source_signature": "238e08ad12891112c7eb90a18c7b8698b844c0c66a674ac48393f1634d7f66f6",
+    "source_tree": "48d3a65599dc278244920102dfaeeb0cbca37ea2",
+    "version": "1.6.4"
   },
   "liberusoftware/roles-permissions": {
     "path": "modules/roles-permissions",
@@ -961,19 +961,19 @@
   },
   "liberusoftware/search": {
     "path": "modules/search",
-    "reference": "f9c408c21d06f8b8fdc373eb1740f72a859a5c4e",
+    "reference": "bac2fb5d939d117177c9ecf12c8b0beae9ef8755",
     "repository": "https://github.com/liberusoftware/module-search",
-    "source_signature": "d20349cdfe87e2921d981a0355149bb2442ac93093f86f2fa38a0f0954a20e8c",
-    "source_tree": "d76b3eebc0b5b37740aa206eb63d4a55f8988fcb",
-    "version": "1.9.1"
+    "source_signature": "1a6ed071ed87db5838041de0d0b0294068548f39bd661a1bcf4a18a7b1b2a8fc",
+    "source_tree": "849eb888b14a82cb8953978c696dae4455ebad22",
+    "version": "1.9.2"
   },
   "liberusoftware/search-api": {
     "path": "modules/search-api",
-    "reference": "31898a7b19ad8ca8f5c5db8f43b88ad8167aa80f",
+    "reference": "1ffaa21479c8ff943c5e62b02a77084c75841154",
     "repository": "https://github.com/liberusoftware/module-search-api",
-    "source_signature": "ca75c2d5d487e86681723d6fa341e3df3fb91f0d5a7412c4d9b656b0036c4da9",
-    "source_tree": "996d965fd2b6482e4d0a14fdb81077f096450ea4",
-    "version": "1.6.2"
+    "source_signature": "08fabecadf32efc4f282125991b89ea90e6b90bc08021d73c4fa8125b1bf2448",
+    "source_tree": "4aef605707e9b9f4007a67b11a1bc32e46d177e2",
+    "version": "1.6.3"
   },
   "liberusoftware/sessions-devices": {
     "path": "modules/sessions-devices",
@@ -1065,11 +1065,11 @@
   },
   "liberusoftware/theme-support-livewire": {
     "path": "modules/theme-support-livewire",
-    "reference": "5489f3c39ce212abcec9f9b2ad83171074ee2df0",
+    "reference": "f961f15fe3c2dd2103c4c505079c560a116cd12b",
     "repository": "https://github.com/liberusoftware/module-theme-support-livewire",
-    "source_signature": "b4bcbdf0cf83f2d46e69c6bcd2e53b0d87874269d006e3be2722d3610c0562d9",
-    "source_tree": "114bcdd06d9995291dc451a936dac0fb51539d5a",
-    "version": "1.7.0"
+    "source_signature": "a036bd6f77c6c83520c01e07570691158e179d2d1ec38365e48f2063327de947",
+    "source_tree": "06e33c57eaa15849147d9b837664ad68b9892213",
+    "version": "1.7.1"
   },
   "liberusoftware/two-factor-authentication": {
     "path": "modules/two-factor-authentication",
