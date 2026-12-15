@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Liberu\Billing\Pricing\Enums\PricingModel;
 use Liberu\Billing\Pricing\Enums\PricingPlanStatus;
-use Liberu\Foundation\Organizations\Models\Team;
 
 #[Fillable(['team_id', 'product_id', 'name', 'pricing_model', 'currency', 'unit_amount_minor', 'billing_interval', 'usage_unit', 'tiers', 'metadata', 'status'])]
 class PricingPlan extends Model
@@ -18,7 +17,10 @@ class PricingPlan extends Model
 
     public function team(): BelongsTo
     {
-        return $this->belongsTo(Team::class);
+        /** @var class-string<Model> $teamModel */
+        $teamModel = (string) config('jetstream.team_model', 'Liberu\\Foundation\\Organizations\\Models\\Team');
+
+        return $this->belongsTo($teamModel);
     }
 
     protected function casts(): array

@@ -45,6 +45,7 @@ it('creates and manages pricing plans, contracts, discounts, and snapshots throu
     ])->call('create')->assertHasNoFormErrors();
 
     $plan = PricingPlan::query()->where('name', 'Filament Usage Plan')->sole();
+    Filament::setTenant(null);
     $foreign = app(CreatePricingPlanAction::class)->execute([
         'name' => 'Foreign Plan',
         'pricing_model' => 'one_time',
@@ -52,6 +53,7 @@ it('creates and manages pricing plans, contracts, discounts, and snapshots throu
         'unit_amount_minor' => 100,
         'team_id' => $actor->current_team_id + 1,
     ]);
+    Filament::setTenant($actor->currentTeam);
 
     DB::table('billing_usage_meters')->insert([
         'id' => 701,

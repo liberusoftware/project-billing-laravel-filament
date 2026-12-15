@@ -43,7 +43,9 @@ it('manages metric snapshots and reporting metrics through the published Filamen
         ->assertHasNoFormErrors();
 
     $snapshot = MetricSnapshot::query()->where('name', 'Q3 Snapshot')->sole();
+    Filament::setTenant(null);
     $foreignSnapshot = app(CreateMetricSnapshot::class)->handle($actor->current_team_id + 1, ['name' => 'Foreign Snapshot']);
+    Filament::setTenant($actor->currentTeam);
 
     Livewire::test(ListMetricSnapshots::class)
         ->assertCanSeeTableRecords([$snapshot])
@@ -66,6 +68,7 @@ it('manages metric snapshots and reporting metrics through the published Filamen
         ->assertHasNoFormErrors();
 
     $metric = ReportingMetric::query()->where('source', 'filament')->sole();
+    Filament::setTenant(null);
     $foreignMetric = app(RecordReportingMetric::class)->execute($actor->current_team_id + 1, [
         'metric' => 'revenue',
         'period_start' => '2026-08-01',
@@ -73,6 +76,7 @@ it('manages metric snapshots and reporting metrics through the published Filamen
         'value' => 999,
         'currency' => 'USD',
     ]);
+    Filament::setTenant($actor->currentTeam);
 
     Livewire::test(ListReportingMetrics::class)
         ->assertCanSeeTableRecords([$metric])

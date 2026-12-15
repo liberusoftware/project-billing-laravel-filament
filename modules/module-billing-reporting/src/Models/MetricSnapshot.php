@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Liberu\Foundation\Organizations\Models\Team;
 
 final class MetricSnapshot extends Model
 {
@@ -20,7 +19,10 @@ final class MetricSnapshot extends Model
 
     public function team(): BelongsTo
     {
-        return $this->belongsTo(Team::class);
+        /** @var class-string<Model> $teamModel */
+        $teamModel = (string) config('jetstream.team_model', 'Liberu\\Foundation\\Organizations\\Models\\Team');
+
+        return $this->belongsTo($teamModel);
     }
 
     protected function casts(): array
