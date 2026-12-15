@@ -6,7 +6,9 @@ namespace Liberu\Billing\Reporting\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Liberu\Foundation\Organizations\Models\Team;
 
 final class MetricSnapshot extends Model
 {
@@ -15,6 +17,11 @@ final class MetricSnapshot extends Model
     protected $table = 'billing_reporting_records';
 
     protected $guarded = ['id'];
+
+    public function team(): BelongsTo
+    {
+        return $this->belongsTo(Team::class);
+    }
 
     protected function casts(): array
     {

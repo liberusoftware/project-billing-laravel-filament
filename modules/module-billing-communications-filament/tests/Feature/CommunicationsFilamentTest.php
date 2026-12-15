@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Filament\Facades\Filament;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
 use Liberu\Billing\Communications\Contracts\VoiceProvider;
 use Liberu\Billing\Communications\Filament\CommunicationsFilamentPlugin;
@@ -87,8 +88,15 @@ it('manages communication resources through Filament', function (): void {
     $import = CommunicationUsageImport::query()->latest('id')->firstOrFail();
     Livewire::test(ListCommunicationUsageImports::class)->assertCanSeeTableRecords([$import]);
 
+    $customerId = DB::table('customers')->insertGetId([
+        'name' => 'Filament VoIP Customer',
+        'email' => 'filament-voip@example.test',
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
     Livewire::test(CreateVoipAccount::class)->fillForm([
-        'customer_id' => 1,
+        'customer_id' => $customerId,
         'platform' => 'filament-sip',
         'sip_username' => 'fil-sip-user',
         'sip_secret' => 'fil-secret',

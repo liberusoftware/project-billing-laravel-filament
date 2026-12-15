@@ -6,13 +6,20 @@ namespace Liberu\Billing\Pricing\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Liberu\Billing\Pricing\Enums\PricingModel;
 use Liberu\Billing\Pricing\Enums\PricingPlanStatus;
+use Liberu\Foundation\Organizations\Models\Team;
 
 #[Fillable(['team_id', 'product_id', 'name', 'pricing_model', 'currency', 'unit_amount_minor', 'billing_interval', 'usage_unit', 'tiers', 'metadata', 'status'])]
 class PricingPlan extends Model
 {
     protected $table = 'billing_pricing_plans';
+
+    public function team(): BelongsTo
+    {
+        return $this->belongsTo(Team::class);
+    }
 
     protected function casts(): array
     {

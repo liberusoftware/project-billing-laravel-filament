@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\User;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Panel;
@@ -9,7 +10,6 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Hash;
-use Liberu\Accounting\Erp\Models\User;
 use Liberu\Foundation\IdentityFilament\IdentityFilamentPlugin;
 use Liberu\Foundation\IdentityFilament\IdentityFilamentServiceProvider;
 use Liberu\Foundation\IdentityFilament\Resources\UserResource;

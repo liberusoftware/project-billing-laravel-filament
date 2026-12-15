@@ -27,7 +27,7 @@ function makePrivilegedTestActor(bool $superAdmin): Authenticatable
 {
     return new class($superAdmin) extends Authenticatable implements PrivilegedActor
     {
-        public function __construct(private readonly bool $superAdmin)
+        public function __construct(private readonly bool $superAdmin = false)
         {
             parent::__construct();
         }

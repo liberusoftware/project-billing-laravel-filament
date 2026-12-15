@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Sanctum\Sanctum;
@@ -89,8 +90,24 @@ it('validates voice actions, raises fraud alerts on CDR ingestion, and enforces 
     expect(fn () => (new CreateVoipAccount())->handle(10, ['platform' => 'sip']))
         ->toThrow(InvalidArgumentException::class);
 
+    $owner = User::factory()->create();
+    DB::table('teams')->insert([
+        'id' => 10,
+        'user_id' => $owner->getKey(),
+        'name' => 'VoIP Team',
+        'personal_team' => true,
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+    $customerId = DB::table('customers')->insertGetId([
+        'name' => 'Domain VoIP Customer',
+        'email' => 'domain-voip@example.test',
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
     $account = (new CreateVoipAccount())->handle(10, [
-        'customer_id' => 1,
+        'customer_id' => $customerId,
         'platform' => 'sip',
         'sip_username' => 'sipuser',
         'sip_secret' => 'secret123',

@@ -7,6 +7,7 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Exception\TransferException;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Facades\Event;
@@ -170,17 +171,18 @@ it('lists hosting records and evaluates hosting policies', function (): void {
 });
 
 it('exercises all AbstractControlPanelDriver helpers and HTTP error paths', function (): void {
+    $mockRequest = new Request('GET', 'https://example.test');
     $mock = new MockHandler([
         new Response(200, [], json_encode(['ok' => true])),
         new Response(500, [], json_encode(['error' => 'boom'])),
         new Response(200, [], 'not-json'),
-        new TransferException('network down'),
+        new TransferException('network down', $mockRequest),
         new Response(200, [], 'status=ok&code=1'),
         new Response(502, [], 'bad gateway'),
-        new TransferException('form network down'),
+        new TransferException('form network down', $mockRequest),
         new Response(200, [], '<ok/>'),
         new Response(503, [], '<err/>'),
-        new TransferException('xml network down'),
+        new TransferException('xml network down', $mockRequest),
     ]);
     $client = new Client(['handler' => HandlerStack::create($mock)]);
 

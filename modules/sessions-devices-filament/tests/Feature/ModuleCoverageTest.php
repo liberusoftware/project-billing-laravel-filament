@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Models\User;
 use Filament\Panel;
 use Illuminate\Support\Facades\DB;
-use Liberu\Accounting\Erp\Models\User;
 use Liberu\Foundation\Sessions\Queries\SessionReader;
 use Liberu\Foundation\SessionsDevicesFilament\Pages\AccountSecurity;
 use Liberu\Foundation\SessionsDevicesFilament\SessionsDevicesFilamentPlugin;

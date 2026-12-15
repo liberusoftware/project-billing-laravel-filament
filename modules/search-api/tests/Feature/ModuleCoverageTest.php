@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Models\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Laravel\Sanctum\Sanctum;
-use Liberu\Accounting\Erp\Models\User;
 use Liberu\Foundation\Search\Registry\SearcherRegistry;
 use Liberu\Foundation\SearchApi\SearchApiServiceProvider;
 

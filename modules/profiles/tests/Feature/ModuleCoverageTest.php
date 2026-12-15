@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Liberu\Accounting\Erp\Models\User;
+use App\Models\User;
 use Liberu\Foundation\Profiles\Actions\UpdateProfile;
 use Liberu\Foundation\Profiles\Data\ProfileUpdate;
 use Liberu\Foundation\Profiles\ProfilesServiceProvider;
