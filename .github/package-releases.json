@@ -41,11 +41,11 @@
   },
   "liberusoftware/analytics-meta": {
     "path": "modules/analytics-meta",
-    "reference": "7af711e84cdd179b0ba93b3e76dda8d6e3db8bc0",
+    "reference": "8d8be3f8ad3252f8434c50805d2fb7329d98e4ad",
     "repository": "https://github.com/liberusoftware/module-analytics-meta",
-    "source_signature": "2c86d857444a59f1a8610329a201e85a3f22f09c7f53c208d88504f959aa25c4",
-    "source_tree": "eaef2958cf72a5c5836164f85ced8741e4891f66",
-    "version": "1.5.2"
+    "source_signature": "75db2fd148c76a80bb7aa0f69eb609899ad44867be4e27cd101d51d68795ad68",
+    "source_tree": "95b49c6a86fc9d1d2f55eebe4a4612f4ffaa5dc2",
+    "version": "1.5.3"
   },
   "liberusoftware/api-access": {
     "path": "modules/api-access",
@@ -177,11 +177,11 @@
   },
   "liberusoftware/identity-core": {
     "path": "modules/identity-core",
-    "reference": "061922c090d2a56f3b373ecdda4f8b357853cf86",
+    "reference": "dca9c686b827863f97854210013770c3a5218992",
     "repository": "https://github.com/liberusoftware/module-identity-core",
-    "source_signature": "64ca295fbfcbd927c2bcb29b884bceca767d383b4bf02c2778b1a29d9b7e6642",
-    "source_tree": "1ecb741cd666568e88d265684acd9ae591f76274",
-    "version": "1.9.2"
+    "source_signature": "6baf047fea6a871823e1f041736aad7ef16ab2192f97b86256b7de50ce5fc251",
+    "source_tree": "48b7847a090c2b0550b1f71c19b10b42087e82f0",
+    "version": "1.9.3"
   },
   "liberusoftware/identity-core-filament": {
     "path": "modules/identity-core-filament",
@@ -681,11 +681,11 @@
   },
   "liberusoftware/module-billing-reporting-filament": {
     "path": "modules/module-billing-reporting-filament",
-    "reference": "1f9a597325e501a7b972162845eb573c5e46d618",
+    "reference": "a7574687819a94fd4d66dfddc59fd0931b981ac7",
     "repository": "https://github.com/liberusoftware/module-billing-reporting-filament",
-    "source_signature": "08da8698375a990cf5dbae752274fc95b5d1086f7f7ef519011c10c99206e77c",
-    "source_tree": "609305bcd3f0759855609b60b6662a104bc1ffc6",
-    "version": "0.1.3"
+    "source_signature": "075473472c13c3eaa28cfe9b20005492dc3b09764a8c18d35a404cdf6644cdd7",
+    "source_tree": "6f4420cc7aa788516de861a94167c828f85d703e",
+    "version": "0.1.4"
   },
   "liberusoftware/module-billing-reporting-livewire": {
     "path": "modules/module-billing-reporting-livewire",
@@ -1049,11 +1049,11 @@
   },
   "liberusoftware/search": {
     "path": "modules/search",
-    "reference": "bac2fb5d939d117177c9ecf12c8b0beae9ef8755",
+    "reference": "8e0ab20e4ceaffa3c75ccfa723564af6b3d45c69",
     "repository": "https://github.com/liberusoftware/module-search",
-    "source_signature": "1a6ed071ed87db5838041de0d0b0294068548f39bd661a1bcf4a18a7b1b2a8fc",
-    "source_tree": "849eb888b14a82cb8953978c696dae4455ebad22",
-    "version": "1.9.2"
+    "source_signature": "8eaf53ed3d9ddd3fcd3e3ccc9ce52a5aa88c19d552b831a29618f9ea6375b083",
+    "source_tree": "54d615b6754352a97291c114a49e1e6bbf0029f7",
+    "version": "1.9.3"
   },
   "liberusoftware/search-api": {
     "path": "modules/search-api",
