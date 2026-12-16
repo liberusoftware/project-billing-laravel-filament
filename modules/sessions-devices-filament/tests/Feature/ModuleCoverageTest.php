@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use App\Models\User;
 use Filament\Panel;
 use Illuminate\Support\Facades\DB;
 use Liberu\Foundation\Sessions\Queries\SessionReader;
 use Liberu\Foundation\SessionsDevicesFilament\Pages\AccountSecurity;
 use Liberu\Foundation\SessionsDevicesFilament\SessionsDevicesFilamentPlugin;
 use Liberu\Foundation\SessionsDevicesFilament\SessionsDevicesFilamentServiceProvider;
+use Liberu\PackageTestbench\TestUser as User;
 
 it('boots sessions-devices-filament service provider and registers filament plugin', function (): void {
     $provider = $this->app->register(SessionsDevicesFilamentServiceProvider::class, force: true);
