@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;
+use Liberu\Billing\Hosting\Api\Http\Controllers\HostingCapabilityController;
 use Liberu\Billing\Hosting\Contracts\HostingDriver;
 use Liberu\Billing\Hosting\Services\HostingDriverRegistry;
 
@@ -73,4 +74,8 @@ it('runs full hosting account and capability lifecycle through the API', functio
     $this->patchJson(route('billing.hosting.capabilities.lifecycle', $capabilityId), ['status' => 'active'])
         ->assertOk()
         ->assertJsonPath('data.attributes.status', 'active');
+
+    $controller = app(HostingCapabilityController::class);
+    $resource = (new ReflectionMethod($controller, 'resource'))->invoke($controller, $user);
+    expect($resource['attributes'])->toBe([]);
 });

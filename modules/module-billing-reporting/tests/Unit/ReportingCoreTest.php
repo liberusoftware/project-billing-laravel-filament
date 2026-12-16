@@ -251,3 +251,11 @@ it('enforces MetricSnapshotPolicy and ReportingMetricPolicy', function (): void 
         ->and($snapshotPolicy->update($user, $ownSnapshot))->toBeTrue()
         ->and($metricPolicy->create($user))->toBeTrue();
 });
+
+it('allows reporting policy access for session users without an active access token', function (): void {
+    $user = User::factory()->withPersonalTeam()->create();
+    $user->switchTeam($user->ownedTeams()->sole());
+
+    expect((new MetricSnapshotPolicy())->viewAny($user))->toBeTrue()
+        ->and((new ReportingMetricPolicy())->viewAny($user))->toBeTrue();
+});

@@ -13,6 +13,7 @@ use App\Models\Subscription;
 use App\Models\User;
 use App\Policies\HostingAccountPolicy;
 use App\Services\ServiceProvisioningService;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Permission;
 
 it('skips pending fulfillments when the invoice is unpaid or belongs to another customer', function (): void {
@@ -182,6 +183,48 @@ it('marks fulfillment as failed when provisioning returns a non-active account o
     expect($fulfillment->status)->toBe('failed')
         ->and($fulfillment->attempts)->toBe(1)
         ->and($fulfillment->last_error)->toBe('Hosting provisioning requires review.');
+});
+
+it('skips hosting fulfillment when another worker claims it concurrently', function (): void {
+    $product = Products_Service::factory()->create(['type' => 'hosting']);
+    $subscription = Subscription::factory()->create(['product_service_id' => $product->id]);
+    $invoice = Invoice::factory()->create([
+        'subscription_id' => $subscription->id,
+        'customer_id' => $subscription->customer_id,
+        'status' => 'paid',
+    ]);
+    $order = Order::query()->create([
+        'subscription_id' => $subscription->id,
+        'customer_id' => $subscription->customer_id,
+        'invoice_id' => $invoice->id,
+        'status' => 'pending',
+    ]);
+    $fulfillment = HostingFulfillment::query()->create([
+        'order_id' => $order->id,
+        'subscription_id' => $subscription->id,
+        'invoice_id' => $invoice->id,
+        'status' => 'pending',
+    ]);
+
+    $this->mock(ServiceProvisioningService::class)->shouldNotReceive('provisionService');
+
+    $flipped = false;
+    HostingFulfillment::retrieved(function (HostingFulfillment $model) use (&$flipped, $fulfillment): void {
+        if (! $flipped && $model->getKey() === $fulfillment->getKey()) {
+            $flipped = true;
+            DB::table('hosting_fulfillments')
+                ->where('id', $fulfillment->getKey())
+                ->update(['status' => 'processing']);
+        }
+    });
+
+    try {
+        $this->artisan('hosting:dispatch-fulfillments')->assertSuccessful();
+    } finally {
+        HostingFulfillment::flushEventListeners();
+    }
+
+    expect($fulfillment->fresh()->status)->toBe('processing');
 });
 
 it('resolves HostingFulfillment relationships to order, subscription, and invoice', function (): void {

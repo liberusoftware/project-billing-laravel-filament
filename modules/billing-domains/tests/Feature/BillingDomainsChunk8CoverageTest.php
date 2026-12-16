@@ -20,6 +20,7 @@ use App\Services\Registrars\ResellerClubClient;
 use Exception;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 use Mockery;
@@ -73,6 +74,63 @@ class BillingDomainsChunk8CoverageTest extends TestCase
         $this->assertSame('failed', $renewal->status);
         $this->assertSame('Registrar timeout', $renewal->last_error);
         $this->assertSame(1, $renewal->attempts);
+    }
+
+    public function test_process_domain_renewals_skips_unpaid_and_already_claimed_renewals(): void
+    {
+        $customer = Customer::factory()->create();
+        $subscription = Subscription::factory()->create([
+            'customer_id' => $customer->id,
+            'domain_name' => 'skip-renew.com',
+            'domain_registrar' => 'enom',
+        ]);
+        $unpaidInvoice = Invoice::factory()->create([
+            'customer_id' => $customer->id,
+            'subscription_id' => $subscription->id,
+            'status' => 'pending',
+        ]);
+        DomainRenewal::create([
+            'invoice_id' => $unpaidInvoice->id,
+            'subscription_id' => $subscription->id,
+            'domain' => 'skip-renew.com',
+            'registrar' => 'enom',
+            'status' => 'pending',
+        ]);
+
+        $paidInvoice = Invoice::factory()->create([
+            'customer_id' => $customer->id,
+            'subscription_id' => $subscription->id,
+            'status' => 'paid',
+        ]);
+        $racedRenewal = DomainRenewal::create([
+            'invoice_id' => $paidInvoice->id,
+            'subscription_id' => $subscription->id,
+            'domain' => 'skip-renew.com',
+            'registrar' => 'enom',
+            'status' => 'pending',
+        ]);
+
+        $domainService = Mockery::mock(DomainService::class);
+        $domainService->shouldNotReceive('renewDomain');
+        $this->app->instance(DomainService::class, $domainService);
+
+        $flipped = false;
+        DomainRenewal::retrieved(function (DomainRenewal $model) use (&$flipped, $racedRenewal): void {
+            if (! $flipped && $model->getKey() === $racedRenewal->getKey()) {
+                $flipped = true;
+                DB::table('domain_renewals')
+                    ->where('id', $racedRenewal->getKey())
+                    ->update(['status' => 'processing']);
+            }
+        });
+
+        try {
+            $this->artisan('domains:process-renewals')->assertSuccessful();
+        } finally {
+            DomainRenewal::flushEventListeners();
+        }
+
+        $this->assertSame('processing', $racedRenewal->fresh()->status);
     }
 
     public function test_sync_domains_logs_error_when_registrar_throws_exception(): void

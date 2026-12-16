@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;
+use Liberu\Billing\Communications\Api\Http\Controllers\CommunicationsController;
 
 it('manages communication services, numbers, providers, and usage imports through the API', function (): void {
     $user = User::factory()->withPersonalTeam()->create();
@@ -63,4 +64,14 @@ it('manages communication services, numbers, providers, and usage imports throug
     $this->getJson(route('usage-imports'))
         ->assertOk()
         ->assertJsonPath('data.0.id', $importId);
+
+    $this->getJson(route('billing.communications.voice.accounts.index'))
+        ->assertOk();
+
+    $this->getJson(route('billing.communications.voice.rates.index'))
+        ->assertOk();
+
+    $controller = app(CommunicationsController::class);
+    $resource = (new ReflectionMethod($controller, 'resource'))->invoke($controller, $user);
+    expect($resource['attributes'])->toBe([]);
 });

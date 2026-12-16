@@ -89,6 +89,18 @@ class OrganisationResellerApiTest extends TestCase
         $this->patchJson("/api/organisations/{$unrelated->id}", ['name' => 'Stolen'])->assertNotFound();
     }
 
+    public function test_provider_rejects_child_organisation_owner_outside_provider_team(): void
+    {
+        $this->operator();
+        $outsider = User::factory()->create();
+
+        $this->postJson('/api/organisations', [
+            'owner_user_id' => $outsider->id,
+            'name' => 'Outsider Reseller',
+            'organisation_type' => 'reseller',
+        ])->assertUnprocessable();
+    }
+
     /** @return array{User, Team} */
     private function operator(): array
     {

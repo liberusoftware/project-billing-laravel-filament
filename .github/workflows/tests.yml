@@ -77,7 +77,7 @@ jobs:
       # The configured release scope includes app/ and modules/*/src.
       - name: Run tests
         if: ${{ !cancelled() && steps.application-key.outcome == 'success' }}
-        run: XDEBUG_MODE=coverage php -d memory_limit=4G vendor/bin/pest --coverage --coverage-clover=coverage.xml --min=85
+        run: XDEBUG_MODE=coverage php -d memory_limit=4G vendor/bin/pest --coverage --coverage-clover=coverage.xml --min=100
 
       - name: Upload coverage to Codecov
         if: ${{ always() && hashFiles('coverage.xml') != '' }}

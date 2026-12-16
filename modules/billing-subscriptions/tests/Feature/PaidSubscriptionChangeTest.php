@@ -7,6 +7,7 @@ use App\Models\Products_Service;
 use App\Models\Subscription;
 use App\Models\SubscriptionChange;
 use App\Services\ServiceProvisioningService;
+use Illuminate\Support\Facades\DB;
 
 it('applies an upgrade once after the matching customer pays', function (): void {
     $subscription = Subscription::factory()->create();
@@ -30,4 +31,31 @@ it('does not apply a paid invoice to another customers subscription', function (
     $this->mock(ServiceProvisioningService::class)->shouldNotReceive('manageService');
     $this->artisan('subscriptions:process-changes')->assertSuccessful();
     expect($change->fresh()->status)->toBe('pending');
+});
+
+it('skips a subscription change when another worker claims it concurrently', function (): void {
+    $subscription = Subscription::factory()->create();
+    $target = Products_Service::factory()->create(['type' => $subscription->productService->type]);
+    $invoice = Invoice::factory()->create(['customer_id' => $subscription->customer_id, 'subscription_id' => $subscription->id, 'status' => 'paid']);
+    $change = SubscriptionChange::query()->create(['subscription_id' => $subscription->id, 'customer_id' => $subscription->customer_id, 'invoice_id' => $invoice->id, 'target_product_service_id' => $target->id, 'type' => 'upgrade', 'status' => 'pending']);
+
+    $this->mock(ServiceProvisioningService::class)->shouldNotReceive('manageService');
+
+    $flipped = false;
+    SubscriptionChange::retrieved(function (SubscriptionChange $model) use (&$flipped, $change): void {
+        if (! $flipped && $model->getKey() === $change->getKey()) {
+            $flipped = true;
+            DB::table('subscription_changes')
+                ->where('id', $change->getKey())
+                ->update(['status' => 'processing']);
+        }
+    });
+
+    try {
+        $this->artisan('subscriptions:process-changes')->assertSuccessful();
+    } finally {
+        SubscriptionChange::flushEventListeners();
+    }
+
+    expect($change->fresh()->status)->toBe('processing');
 });

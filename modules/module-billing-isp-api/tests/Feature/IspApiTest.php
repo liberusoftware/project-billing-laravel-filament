@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;
+use Liberu\Billing\Isp\Api\Http\Controllers\IspCapabilityController;
 use Liberu\Billing\Isp\Contracts\NetworkAdapter;
 use Liberu\Billing\Isp\Services\NetworkAdapterRegistry;
 
@@ -80,4 +81,8 @@ it('runs full ISP access service and capability lifecycle through the API', func
     $this->patchJson(route('billing.isp.capabilities.lifecycle', $capabilityId), ['status' => 'active'])
         ->assertOk()
         ->assertJsonPath('data.attributes.status', 'active');
+
+    $controller = app(IspCapabilityController::class);
+    $resource = (new ReflectionMethod($controller, 'resource'))->invoke($controller, $user);
+    expect($resource['attributes'])->toBe([]);
 });

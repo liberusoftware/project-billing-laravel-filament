@@ -257,3 +257,10 @@ it('enforces PricingPlanPolicy and PricingRecordPolicy access rules', function (
         ->and($recordPolicy->update($writeUser, $foreignRecord))->toBeFalse()
         ->and($recordPolicy->update($writeUser, $sharedRecord))->toBeTrue();
 });
+
+it('allows write access in PricingRecordPolicy when user does not support tokenCan', function (): void {
+    $policy = new PricingRecordPolicy();
+    $plainUser = (object) ['current_team_id' => 1];
+
+    expect($policy->create($plainUser))->toBeTrue();
+});
