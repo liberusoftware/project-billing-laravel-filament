@@ -12,9 +12,17 @@ return new class() extends Migration
      */
     public function up(): void
     {
-        Schema::create('passkeys', function (Blueprint $table) {
+        $userModel = class_exists(Passkeys::class)
+            ? Passkeys::userModel()
+            : config('auth.providers.users.model');
+
+        Schema::create('passkeys', function (Blueprint $table) use ($userModel) {
             $table->id();
-            $table->foreignIdFor(Passkeys::userModel(), 'user_id')->constrained()->cascadeOnDelete();
+            if (is_string($userModel) && class_exists($userModel)) {
+                $table->foreignIdFor($userModel, 'user_id')->constrained()->cascadeOnDelete();
+            } else {
+                $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            }
             $table->string('name');
             $table->string('credential_id')->unique();
             $table->json('credential');

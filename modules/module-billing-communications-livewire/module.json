@@ -3,7 +3,7 @@
   "name": "module-billing-communications-livewire",
   "display_name": "Billing Communications Livewire",
   "description": "Livewire adapter for Billing Communications.",
-  "version": "0.1.2",
+  "version": "0.1.1",
   "category": "presentation",
   "provider": "Liberu\\Billing\\Communications\\Livewire\\CommunicationsLivewireServiceProvider",
   "requires": {
