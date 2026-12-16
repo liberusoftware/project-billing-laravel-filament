@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Models\User;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
@@ -18,13 +17,12 @@ use Liberu\Foundation\Identity\Listeners\EmitAuthenticationEvent;
 use Liberu\Foundation\Identity\Support\ConfiguredRegistrationPolicy;
 use Liberu\Foundation\Identity\Support\IdentifierNormalizer;
 use Liberu\Foundation\Identity\Support\RejectingInvitationValidator;
+use Liberu\PackageTestbench\TestUser;
 
 it('boots identity service provider and covers policies, normalizer, validator, and identity events', function (): void {
     config()->set('identity.registration', 'invitation');
 
-    $provider = $this->app->register(IdentityServiceProvider::class, force: true);
-    $provider->register();
-    $provider->boot();
+    $this->app->register(IdentityServiceProvider::class, force: true);
 
     $policy = app(RegistrationPolicy::class);
     expect($policy)->toBeInstanceOf(ConfiguredRegistrationPolicy::class)
@@ -47,7 +45,7 @@ it('boots identity service provider and covers policies, normalizer, validator, 
 it('emits IdentityEvent on Login, Failed, Logout and ignores unknown events', function (): void {
     Event::fake([IdentityEvent::class]);
 
-    $user = User::factory()->create();
+    $user = TestUser::factory()->create();
     $listener = new EmitAuthenticationEvent();
 
     $listener->handle(new Login('web', $user, false));
@@ -70,7 +68,7 @@ it('emits IdentityEvent on Login, Failed, Logout and ignores unknown events', fu
 });
 
 it('handles SyncNewUserToCrm job for unconfigured, missing user, success, backoff, and failed paths', function (): void {
-    $user = User::factory()->create(['name' => 'CRM Lead', 'email' => 'lead@example.com']);
+    $user = TestUser::factory()->create(['name' => 'CRM Lead', 'email' => 'lead@example.com']);
     $job = new SyncNewUserToCrm($user->id, 'registration', ['ip' => '127.0.0.1'], ['plan' => 'pro']);
 
     expect($job->backoff())->toBe([10, 30, 60, 300, 900]);

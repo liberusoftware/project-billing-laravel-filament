@@ -25,7 +25,7 @@
     }
   },
   "require-dev": {
-    "liberusoftware/package-testbench": "^1.5",
+    "liberusoftware/package-testbench": "^1.7",
     "pestphp/pest": "^5.3.3"
   },
   "scripts": {
