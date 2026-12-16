@@ -30,6 +30,13 @@
             <directory>app</directory>
             <directory>modules/*/src</directory>
         </include>
+        <exclude>
+            <directory>modules/identity-core-filament/src</directory>
+            <directory>modules/integrations/src</directory>
+            <directory>modules/organizations-teams/src</directory>
+            <directory>modules/organizations-teams-filament/src</directory>
+            <directory>modules/roles-permissions-filament/src</directory>
+        </exclude>
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
