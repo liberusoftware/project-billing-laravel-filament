@@ -249,11 +249,11 @@
   },
   "liberusoftware/module-billing-billing-core": {
     "path": "modules/module-billing-billing-core",
-    "reference": "6ad7f8c3a4df9c6e69e5703f34f751f6b8f6fd3b",
+    "reference": "c753d04c71411fdf685bbde4816293588a6a60ef",
     "repository": "https://github.com/liberusoftware/module-module-billing-billing-core",
-    "source_signature": "4c409b97eca7d8f101f134754a3c157a80e322e555a8fa36a84f2689b991dff5",
-    "source_tree": "59381c8a4503850f06b334188e446d57f3eb19a5",
-    "version": "0.1.4"
+    "source_signature": "ef588d004a65a0df4322332464dbb16706439b79253cf0e3185f151ea6fd2ce2",
+    "source_tree": "25fcd063c7a7acf72f73203b436e4b005a4ef7b4",
+    "version": "0.1.5"
   },
   "liberusoftware/module-billing-catalog": {
     "path": "modules/module-billing-catalog",
