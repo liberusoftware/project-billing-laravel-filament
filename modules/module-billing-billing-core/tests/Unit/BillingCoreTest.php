@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Carbon\CarbonImmutable;
 use InvalidArgumentException;
 use Liberu\Billing\Core\Enums\BillingAccountStatus;
+use Liberu\Billing\Core\Policies\BillingAccountPolicy;
 use Liberu\Billing\Core\ValueObjects\BillingAmount;
 use Liberu\Billing\Core\ValueObjects\BillingPeriod;
 
@@ -46,4 +47,36 @@ it('rejects a billing period that ends before it starts', function (): void {
     $start = CarbonImmutable::parse('2026-08-01');
 
     expect(fn () => new BillingPeriod($start, $start->subSecond()))->toThrow(InvalidArgumentException::class);
+});
+
+it('authorizes billing account access via write and wildcard token abilities', function (): void {
+    $policy = new BillingAccountPolicy;
+
+    $writeTokenUser = new class
+    {
+        public function tokenCan(string $ability): bool
+        {
+            return $ability === 'billing.billing-core.write';
+        }
+    };
+
+    $wildcardTokenUser = new class
+    {
+        public function tokenCan(string $ability): bool
+        {
+            return $ability === '*';
+        }
+    };
+
+    $unauthorizedUser = new class
+    {
+        public function tokenCan(string $ability): bool
+        {
+            return false;
+        }
+    };
+
+    expect($policy->viewAny($writeTokenUser))->toBeTrue()
+        ->and($policy->viewAny($wildcardTokenUser))->toBeTrue()
+        ->and($policy->viewAny($unauthorizedUser))->toBeFalse();
 });

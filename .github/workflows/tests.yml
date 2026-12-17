@@ -83,6 +83,7 @@ jobs:
         if: ${{ always() && hashFiles('coverage.xml') != '' }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
+          slug: liberusoftware/project-billing-laravel-php-filament
           use_oidc: true
           files: ./coverage.xml
           disable_search: true
