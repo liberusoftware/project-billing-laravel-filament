@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use App\Models\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Laravel\Sanctum\Sanctum;
 use Liberu\Foundation\Search\Registry\SearcherRegistry;
 use Liberu\Foundation\SearchApi\SearchApiServiceProvider;
+use Liberu\Foundation\SearchApi\Tests\Fixtures\SearchableUser as User;
 
 it('boots search-api service provider and requires sanctum authentication', function (): void {
     $provider = $this->app->register(SearchApiServiceProvider::class, force: true);

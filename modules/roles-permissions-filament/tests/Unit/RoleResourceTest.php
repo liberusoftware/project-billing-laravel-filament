@@ -6,7 +6,6 @@ use App\Models\Team;
 use App\Models\User;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Liberu\Foundation\Organizations\Models\Team as OrganizationTeam;
 use Liberu\Foundation\RolesPermissions\Enums\Role as RoleEnum;
 use Liberu\Foundation\RolesPermissions\Support\PermissionCatalog;
 use Liberu\Foundation\RolesPermissionsFilament\Forms\RolePermissionBuilder;
@@ -20,10 +19,6 @@ use Spatie\Permission\Models\Role as SpatieRole;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    if (! class_exists(User::class) || ! method_exists(User::class, 'factory')) {
-        $this->markTestSkipped('Host User model is required for RoleResource Livewire integration tests.');
-    }
-
     config(['permissions' => [
         'actions' => ['view', 'create', 'update', 'delete'],
         'groups' => [
@@ -50,15 +45,12 @@ beforeEach(function () {
 });
 
 it('enforces authorization rules on RoleResource for super admins and regular users', function () {
-    $userClass = User::class;
-    $teamClass = class_exists(Team::class) ? Team::class : OrganizationTeam::class;
-
-    $superAdmin = $userClass::factory()->create();
+    $superAdmin = User::factory()->create();
     setPermissionsTeamId(null);
     $superAdmin->assignRole(RoleEnum::SuperAdmin->value);
 
-    $regularUser = $userClass::factory()->create();
-    $team = $teamClass::factory()->create(['user_id' => $regularUser->id]);
+    $regularUser = User::factory()->create();
+    $team = Team::factory()->create(['user_id' => $regularUser->id]);
 
     $superAdminRole = SpatieRole::whereNull('team_id')->where('guard_name', 'web')->where('name', RoleEnum::SuperAdmin->value)->firstOrFail();
     $adminRole = SpatieRole::whereNull('team_id')->where('guard_name', 'web')->where('name', RoleEnum::Admin->value)->firstOrFail();
@@ -92,11 +84,8 @@ it('enforces authorization rules on RoleResource for super admins and regular us
 });
 
 it('lists, creates, edits, validates, and deletes global roles through RoleResource pages', function () {
-    $userClass = User::class;
-    $teamClass = class_exists(Team::class) ? Team::class : OrganizationTeam::class;
-
-    $superAdmin = $userClass::factory()->create();
-    $team = $teamClass::factory()->create(['user_id' => $superAdmin->id]);
+    $superAdmin = User::factory()->create();
+    $team = Team::factory()->create(['user_id' => $superAdmin->id]);
     setPermissionsTeamId(null);
     $superAdmin->assignRole(RoleEnum::SuperAdmin->value);
     $this->actingAs($superAdmin);

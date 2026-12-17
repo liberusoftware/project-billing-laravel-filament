@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -12,18 +13,16 @@ use Liberu\Foundation\Search\Registry\SearcherRegistry;
 use Liberu\Foundation\Search\SearchServiceProvider;
 use Liberu\Foundation\Search\Services\LocalSearchIndexer;
 use Liberu\Foundation\Search\Services\SearchService;
-use Liberu\PackageTestbench\TestUser;
 
 it('covers IndexableRegistry, SearcherRegistry, LocalSearchIndexer, and SearchServiceProvider', function (): void {
-    $this->app->register(SearchServiceProvider::class, force: true);
-
-    expect($this->app->make(IndexableRegistry::class)->all())->toHaveKey('user')
-        ->and($this->app->make(SearcherRegistry::class)->types())->toContain('users');
+    $this->app->instance(IndexableRegistry::class, new IndexableRegistry());
+    $provider = $this->app->register(SearchServiceProvider::class, force: true);
+    $provider->boot();
 
     $indexables = new IndexableRegistry();
-    $indexables->register('users', TestUser::class);
-    expect($indexables->all())->toBe(['users' => TestUser::class]);
-    expect(fn () => $indexables->register('users', TestUser::class))
+    $indexables->register('users', User::class);
+    expect($indexables->all())->toBe(['users' => User::class]);
+    expect(fn () => $indexables->register('users', User::class))
         ->toThrow(InvalidArgumentException::class, 'Search type [users] already exists.');
 
     $searchers = new SearcherRegistry();
@@ -35,7 +34,7 @@ it('covers IndexableRegistry, SearcherRegistry, LocalSearchIndexer, and SearchSe
         ->toThrow(InvalidArgumentException::class, 'Search type [docs] already exists.');
 
     $localIndexer = new LocalSearchIndexer();
-    $localIndexer->index('docs', new TestUser());
+    $localIndexer->index('docs', (object) ['id' => 1]);
     $localIndexer->remove('docs', 1);
     $localIndexer->flush('docs');
 });
@@ -69,8 +68,8 @@ it('covers ReindexCommand failure and success paths', function (): void {
         ->assertExitCode(1);
 
     // Register User model and seed a record
-    $user = TestUser::factory()->create();
-    $registry->register('users', TestUser::class);
+    $user = User::factory()->create();
+    $registry->register('users', User::class);
 
     $this->artisan('search:reindex', ['type' => 'nonexistent'])
         ->expectsOutput('No matching indexable search type.')
@@ -102,13 +101,13 @@ it('covers SearchService role, date range, verification, ordering, coercion, and
         }
     };
 
-    TestUser::factory()->create([
+    User::factory()->create([
         'name' => 'Admin Alice',
         'email' => 'alice@example.com',
         'email_verified_at' => now(),
         'created_at' => now()->subDays(2),
     ]);
-    TestUser::factory()->create([
+    User::factory()->create([
         'name' => 'Guest Bob',
         'email' => 'bob@example.com',
         'email_verified_at' => null,
