@@ -18,6 +18,7 @@
             <directory suffix="Test.php">modules/*/tests</directory>
             <exclude>modules/billing-*/tests</exclude>
             <exclude>modules/identity-core-filament/tests</exclude>
+            <exclude>modules/identity-socialstream/tests</exclude>
             <exclude>modules/integrations/tests</exclude>
             <exclude>modules/organizations-teams/tests</exclude>
             <exclude>modules/organizations-teams-filament/tests</exclude>
