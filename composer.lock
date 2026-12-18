@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "12f9128c4002c0f17e2f8342545b6194",
+    "content-hash": "899aaa5925db5cc9883d70ee9bef63d3",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -18231,16 +18231,16 @@
         },
         {
             "name": "square/square",
-            "version": "47.1.0.20261118",
+            "version": "48.0.0.20261216",
             "source": {
                 "type": "git",
                 "url": "https://github.com/square/square-php-sdk.git",
-                "reference": "514e5d1f1d21f974eb2f46fc059e1575100703cb"
+                "reference": "33337c298825bf5cdcfc83b7c1f9ea64163a058d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/square/square-php-sdk/zipball/514e5d1f1d21f974eb2f46fc059e1575100703cb",
-                "reference": "514e5d1f1d21f974eb2f46fc059e1575100703cb",
+                "url": "https://api.github.com/repos/square/square-php-sdk/zipball/33337c298825bf5cdcfc83b7c1f9ea64163a058d",
+                "reference": "33337c298825bf5cdcfc83b7c1f9ea64163a058d",
                 "shasum": ""
             },
             "require": {
@@ -18282,9 +18282,9 @@
             ],
             "support": {
                 "issues": "https://github.com/square/square-php-sdk/issues",
-                "source": "https://github.com/square/square-php-sdk/tree/47.1.0.20261118"
+                "source": "https://github.com/square/square-php-sdk/tree/48.0.0.20261216"
             },
-            "time": "2026-11-18T04:46:26+00:00"
+            "time": "2026-12-14T18:16:11+00:00"
         },
         {
             "name": "stripe/stripe-php",
