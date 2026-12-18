@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "12f9128c4002c0f17e2f8342545b6194",
+    "content-hash": "8eddc278eead507dab5f8a2d0ca6fe59",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -5243,16 +5243,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.14",
+            "version": "2.10.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "c71371e7c54f5b3c2b935d729ed0f61f3a74ea39"
+                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/c71371e7c54f5b3c2b935d729ed0f61f3a74ea39",
-                "reference": "c71371e7c54f5b3c2b935d729ed0f61f3a74ea39",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
+                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
                 "shasum": ""
             },
             "require": {
@@ -5342,7 +5342,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-17T13:36:52+00:00"
+            "time": "2026-12-18T04:09:16+00:00"
         },
         {
             "name": "league/config",
@@ -9148,16 +9148,16 @@
         },
         {
             "name": "liberusoftware/module-billing-orders-livewire",
-            "version": "0.1.0",
+            "version": "0.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-billing-orders-livewire.git",
-                "reference": "b8ac43140217dd7d325c8b44f38828b41789bb83"
+                "reference": "5a908b31ff7f1ecf5ca53c58a8d47057036847e3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-billing-orders-livewire/zipball/b8ac43140217dd7d325c8b44f38828b41789bb83",
-                "reference": "b8ac43140217dd7d325c8b44f38828b41789bb83",
+                "url": "https://api.github.com/repos/liberusoftware/module-billing-orders-livewire/zipball/5a908b31ff7f1ecf5ca53c58a8d47057036847e3",
+                "reference": "5a908b31ff7f1ecf5ca53c58a8d47057036847e3",
                 "shasum": ""
             },
             "require": {
@@ -9184,9 +9184,9 @@
             "description": "Livewire adapter for Liberu Billing Orders.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-billing-orders-livewire/issues",
-                "source": "https://github.com/liberusoftware/module-billing-orders-livewire/tree/v0.1.0"
+                "source": "https://github.com/liberusoftware/module-billing-orders-livewire/tree/v0.2.1"
             },
-            "time": "2026-11-02T16:38:29+00:00"
+            "time": "2026-11-26T20:49:52+00:00"
         },
         {
             "name": "liberusoftware/module-billing-payments",
@@ -13087,16 +13087,16 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "3.15.2",
+            "version": "3.16.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "43b160763c066ffa86450b215fde6253e5c866b1"
+                "reference": "17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/43b160763c066ffa86450b215fde6253e5c866b1",
-                "reference": "43b160763c066ffa86450b215fde6253e5c866b1",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
+                "reference": "17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
                 "shasum": ""
             },
             "require": {
@@ -13183,13 +13183,9 @@
                 {
                     "url": "https://opencollective.com/Carbon#sponsor",
                     "type": "opencollective"
-                },
-                {
-                    "url": "https://tidelift.com/subscription/pkg/packagist-nesbot-carbon?utm_source=packagist-nesbot-carbon&utm_medium=referral&utm_campaign=readme",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2026-12-02T10:25:43+00:00"
+            "time": "2026-12-17T21:43:21+00:00"
         },
         {
             "name": "nette/php-generator",
