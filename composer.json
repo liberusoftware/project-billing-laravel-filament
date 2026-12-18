@@ -185,7 +185,7 @@
         "spatie/laravel-permission": "^8.3.2",
         "spiral/roadrunner-cli": "^3.0.1",
         "spiral/roadrunner-http": "^4.2.1",
-        "square/square": "^47.0.0.20260916"
+        "square/square": "^48.0.0.20261216"
     },
     "require-dev": {
         "fakerphp/faker": "^1.24.1",
